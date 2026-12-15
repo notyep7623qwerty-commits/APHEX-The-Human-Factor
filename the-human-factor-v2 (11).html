@@ -1,0 +1,1521 @@
+<!DOCTYPE html>
+<html lang="en" style="background:#1a1b1c;">
+<head>
+<meta charset="UTF-8">
+<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>The Human Factor</title>
+<meta name="description" content="An illustrated field guide to why aerospace engineering is really two problems wearing one lab coat: physics, and us.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,6 91,28 91,72 50,94 9,72 9,28' fill='white' stroke='black' stroke-width='5'/%3E%3Ccircle cx='50' cy='50' r='11' fill='black'/%3E%3C/svg%3E">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+  color-scheme: dark;
+  --paper: #1a1b1c; --paper-alt: #232425; --ink: #f2efe9;
+  --ink-soft: rgba(242,239,233,0.72); --charcoal: #0d0d0d; --steel: #9a9a9a;
+  --steel-light: #3a3a3a; --line: rgba(242,239,233,0.14);
+  --walnut: #c99764; --walnut-light: #dbae7c; --walnut-deep: #a97a4a; --brass: #d4a86a;
+  --wood-bg: repeating-linear-gradient(90deg, rgba(0,0,0,0.18) 0px, rgba(0,0,0,0.18) 1px, transparent 1px, transparent 3px),
+             repeating-linear-gradient(90deg, rgba(219,174,124,0.30) 0px, rgba(219,174,124,0.14) 40px, rgba(169,122,74,0.30) 80px, rgba(219,174,124,0.18) 130px, rgba(169,122,74,0.26) 170px, rgba(219,174,124,0.30) 220px),
+             linear-gradient(180deg, #dbae7c, #a97a4a);
+  --screw-bg: radial-gradient(circle at 35% 35%, #d4a86a, #7a5535);
+  --pencil-body:#a97a4a; --pencil-hi:#dbae7c; --pencil-tip:#a97a4a; --pencil-tipdark:#7a5535; --pencil-cap:#e8e4dc;
+  --verdict-good:#7cc9a0; --verdict-bad:#dbae7c; --win-bg:#2a4a3a; --walnut-glow: rgba(201,151,100,0.4);
+  --on-dark: #f2efe9;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scrollbar-color: #8b5e3c #f2f0ea; scrollbar-width: thin; }
+body { margin:0; font-family:'Inter',sans-serif; background-color:var(--paper); color:var(--ink); line-height:1.6; -webkit-font-smoothing:antialiased; }
+body.locked { overflow:hidden; }
+body.theme-bw, body.theme-bw .chapter, body.theme-bw .article-header, body.theme-bw .signature-footer, body.theme-bw .settings-overlay, body.theme-bw .notebook-panel { background-color:#ffffff !important; color:#000000 !important; }
+body.theme-bw .chapter:nth-of-type(even) { background-color:#f2f2f2 !important; }
+.chapter, .article-header, .signature-footer, .readout, .wood-inner, .notebook-panel, .settings-overlay { transition: none; }
+h1,h2,h3 { font-family:'Space Grotesk',sans-serif; margin:0; letter-spacing:-0.01em; }
+.mono { font-family:'JetBrains Mono',monospace; }
+p { margin:0 0 16px 0; }
+:focus-visible { outline:2.5px solid var(--walnut); outline-offset:3px; }
+::selection { background: var(--charcoal); color: #ffffff; }
+button { font-family:'Inter',sans-serif; }
+
+html::-webkit-scrollbar { width: 15px; }
+html::-webkit-scrollbar-track { background: var(--paper-alt); }
+html::-webkit-scrollbar-thumb {
+  background-color: var(--walnut);
+  background-image: linear-gradient(180deg, var(--walnut-light), var(--walnut) 45%, var(--walnut-deep), var(--walnut) 55%, var(--walnut-light));
+  background-size: 100% 200%; border-radius: 9px; border: 3px solid var(--paper-alt);
+  animation: scrollbarShimmer 4s ease-in-out infinite;
+}
+html::-webkit-scrollbar-thumb:hover { background-color: var(--walnut-deep); }
+@keyframes scrollbarShimmer { 0%,100%{background-position:0% 0%;} 50%{background-position:0% 100%;} }
+
+.press:active, .field-marker:active, .egg-dot:active, .nb-item:active, .nb-btn:active,
+.notebook-btn:active, .chapter-fab:active, .theme-option:active, .bunny-btn:active,
+.settings-close:active, .toc a:active { transform: scale(0.92) !important; }
+
+.wood { position:relative; background: var(--wood-bg); border-radius:14px; padding:3px; }
+.wood-inner { background:var(--paper); border-radius:11px; padding:22px 24px; position:relative; }
+.screw { position:absolute; width:9px; height:9px; border-radius:50%; background:var(--screw-bg); box-shadow:inset 0 0 2px rgba(0,0,0,0.5); }
+.screw::after { content:''; position:absolute; top:50%; left:15%; width:70%; height:1.3px; background:rgba(0,0,0,0.5); transform:translateY(-50%) rotate(35deg); }
+.screw.tl{top:7px;left:7px;} .screw.tr{top:7px;right:7px;} .screw.bl{bottom:7px;left:7px;} .screw.br{bottom:7px;right:7px;}
+
+#cover { position:fixed; inset:0; z-index:500; display:flex; align-items:center; justify-content:center; padding:40px 24px; text-align:center; background:var(--paper); transition:opacity .4s ease, transform .4s ease; }
+#cover.fade-out { opacity:0; transform:scale(1.04); pointer-events:none; }
+.cover-inner { max-width:420px; }
+.hexlogo { width:72px; height:72px; margin:0 auto 28px auto; animation:hexIn .9s ease; }
+@keyframes hexIn { from{opacity:0; transform:scale(.7) rotate(-25deg);} to{opacity:1; transform:scale(1) rotate(0);} }
+.cover-name { font-size:64px; font-weight:700; letter-spacing:0.02em; }
+.cover-tag { margin:14px 0 42px 0; color:var(--ink-soft); font-size:15px; max-width:34ch; margin-left:auto; margin-right:auto; }
+.marker-wrap { display:inline-flex; align-items:center; justify-content:center; width:110px; height:50px; cursor:pointer; background:none; border:none; padding:0; transition:none; touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
+.marker-svg { width:100%; height:100%; display:block; overflow:visible; transform:translate(0px,0px) rotate(90deg) translateZ(0); transform-origin:50% 50%; }
+@media (hover:hover) and (pointer:fine) { .marker-wrap:hover .marker-svg:not(.rolling) { filter:brightness(1.06); } }
+.marker-svg.spin360 { animation:markerSpin360 .6s cubic-bezier(.45,.05,.2,1) forwards, markerFade .35s ease .45s forwards; filter:none; }
+@keyframes markerSpin360 { from { transform:translate(0px,0px) rotate(90deg) translateZ(0); } to { transform:translate(0px,0px) rotate(450deg) translateZ(0); } }
+@keyframes markerFade { to { opacity:0; } }
+.marker-wrap { overflow:visible; }
+.marker-wrap.launched { pointer-events:none; transform:none; outline:none; transition:none; }
+.marker-wrap.launched + .marker-hint { opacity:0; animation:none; transition:opacity .25s ease; }
+.marker-hint { margin-top:16px; font-family:'JetBrains Mono',monospace; font-size:12px; text-transform:uppercase; letter-spacing:0.12em; color:var(--steel); animation:hintPulse 2.2s ease-in-out infinite; }
+@keyframes hintPulse { 0%,100%{opacity:.55;} 50%{opacity:1;} }
+.pencil-body{fill:var(--pencil-body);} .pencil-hi{fill:var(--pencil-hi);} .pencil-tip{fill:var(--pencil-tip);} .pencil-tipdark{fill:var(--pencil-tipdark);} .pencil-cap{fill:var(--pencil-cap);} .pencil-line{stroke:#c9c4b8;}
+
+#article { opacity:0; transition:opacity .55s ease .4s; padding-top:30px; }
+#article.revealed { opacity:1; }
+
+.scroll-track { position:fixed; top:0; left:0; right:0; height:30px; z-index:200; background:var(--paper); border-bottom:1px solid var(--line); cursor:pointer; touch-action:none; }
+.scroll-line { position:absolute; top:50%; left:0; right:0; height:2px; background:var(--steel-light); transform:translateY(-50%); }
+.scroll-fill { position:absolute; top:50%; left:0; height:2px; background:var(--walnut); transform:translateY(-50%); width:0%; }
+.scroll-plane { position:absolute; top:50%; left:0%; width:26px; height:26px; transform:translate(-50%,-50%); pointer-events:none; }
+.scroll-plane-bob { width:100%; height:100%; animation:planeBob 1.6s ease-in-out infinite; }
+@keyframes planeBob { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-2.5px);} }
+.scroll-plane svg { width:100%; height:100%; }
+
+.margin-nav { display:none; position:fixed; left:26px; top:50%; transform:translateY(-50%); flex-direction:column; gap:14px; z-index:150; }
+.margin-nav a { width:34px; height:34px; border-radius:50%; border:1.5px solid var(--line); display:flex; align-items:center; justify-content:center; font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--steel); text-decoration:none; background:var(--paper); transition:all .2s ease; }
+.margin-nav a:hover, .margin-nav a.active { border-color:var(--walnut); color:var(--walnut-deep); background:var(--paper-alt); font-weight:700; }
+.margin-nav a.clicked { animation:navBounce .4s ease; }
+@keyframes navBounce { 0%,100%{transform:scale(1);} 35%{transform:scale(1.35) rotate(-8deg);} 65%{transform:scale(0.9) rotate(5deg);} }
+@media (min-width:1080px) { .margin-nav { display:flex; } }
+
+.chapter-fab-wrap { position:fixed; left:18px; bottom:18px; z-index:160; display:flex; flex-direction:column; align-items:flex-start; gap:10px; }
+@media (min-width:1080px) { .chapter-fab-wrap { display:none; } }
+.chapter-fab { width:52px; height:52px; border-radius:50%; background:var(--walnut); color:#fff; border:none; font-size:19px; box-shadow:0 3px 12px rgba(0,0,0,.25); cursor:pointer; animation:breatheGlow 3.6s ease-in-out infinite; transition:transform .2s ease; }
+.chapter-fab:hover { animation-play-state:paused; transform:scale(1.08); }
+.chapter-fab-panel { background:var(--paper); border:1px solid var(--line); border-radius:12px; display:flex; flex-direction:column; gap:2px; opacity:0; max-height:0; overflow:hidden; transition:all .25s ease; box-shadow:0 4px 18px rgba(0,0,0,.18); width:220px; }
+.chapter-fab-panel.open { opacity:1; max-height:320px; padding:10px; }
+.chapter-fab-panel a { padding:9px 12px; font-size:13.5px; color:var(--ink); text-decoration:none; border-radius:8px; font-family:'JetBrains Mono',monospace; transition:transform .15s, background-color .3s ease, color .3s ease; }
+.chapter-fab-panel a:hover, .chapter-fab-panel a.active { background:var(--paper-alt); color:var(--walnut-deep); }
+.chapter-fab-panel a.clicked { animation:navBounce .4s ease; }
+
+.notebook-wrap { position:fixed; right:20px; bottom:20px; z-index:300; display:flex; flex-direction:column; align-items:flex-end; gap:10px; }
+.notebook-btn { width:58px; height:58px; border-radius:50%; border:none; cursor:pointer; background:linear-gradient(160deg, var(--walnut-light), var(--walnut)); box-shadow:0 3px 14px rgba(0,0,0,.25); padding:11px; transition:transform .2s ease; animation:breatheGlow 3.2s ease-in-out infinite; }
+.notebook-btn:hover { animation-play-state:paused; transform:scale(1.1) rotate(-4deg); }
+.notebook-btn.pressed { animation:notebookPress .4s ease; }
+@keyframes notebookPress { 0%{transform:scale(1) rotate(0);} 40%{transform:scale(0.85) rotate(-8deg);} 70%{transform:scale(1.08) rotate(3deg);} 100%{transform:scale(1) rotate(0);} }
+.notebook-panel { width:280px; max-width:82vw; background:var(--paper); border:1px solid var(--line); border-radius:14px; box-shadow:0 8px 28px rgba(0,0,0,.2); opacity:0; overflow:hidden; transition:opacity .3s ease, max-height .3s ease; max-height:0; }
+.notebook-panel.open { opacity:1; max-height:64vh; }
+.notebook-view { padding:14px; display:flex; flex-direction:column; gap:6px; max-height:calc(64vh - 28px); overflow-y:auto; }
+.notebook-view[hidden] { display:none; }
+.notebook-view::-webkit-scrollbar { width:8px; }
+.notebook-view::-webkit-scrollbar-track { background:var(--paper-alt); }
+.notebook-view::-webkit-scrollbar-thumb { background:var(--walnut-light); border-radius:6px; }
+.nb-item { text-align:left; background:none; border:1px solid var(--line); border-radius:9px; padding:11px 13px; font-size:13.5px; color:var(--ink); cursor:pointer; transition:background .15s, transform .1s; display:flex; align-items:center; gap:9px; }
+.nb-item svg { width:16px; height:16px; flex-shrink:0; color:var(--walnut); }
+.nb-item:hover { background:var(--paper-alt); }
+.nb-hint { font-size:11px; color:var(--steel); font-style:italic; padding:2px 2px 6px 2px; line-height:1.4; }
+.nb-sub { font-family:'JetBrains Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--steel); margin:0 0 8px 0; }
+.nb-textarea { width:100%; min-height:70px; border:1px solid var(--line); border-radius:8px; padding:10px; font-family:'Inter',sans-serif; font-size:13.5px; resize:vertical; background:var(--paper-alt); color:var(--ink); }
+.nb-row { display:flex; gap:8px; margin-top:8px; }
+.nb-btn { font-family:'JetBrains Mono',monospace; font-size:12.5px; background:var(--walnut); color:#fff; border:none; padding:8px 14px; border-radius:8px; cursor:pointer; transition:transform .1s; }
+.nb-btn.ghost { background:none; border:1px solid var(--walnut); color:var(--walnut-deep); }
+.nb-list { max-height:320px; overflow-y:auto; display:flex; flex-direction:column; gap:10px; margin-bottom:10px; }
+.nb-list::-webkit-scrollbar { width:8px; }
+.nb-list::-webkit-scrollbar-track { background:var(--paper-alt); }
+.nb-list::-webkit-scrollbar-thumb { background:var(--walnut-light); border-radius:6px; }
+.nb-card { border:1px solid var(--line); border-radius:9px; padding:10px 12px; animation:cardIn .3s ease; }
+@keyframes cardIn { from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);} }
+.nb-card-tag { font-family:'JetBrains Mono',monospace; font-size:10.5px; color:var(--walnut-deep); text-transform:uppercase; letter-spacing:.06em; margin-bottom:6px; display:block; }
+.nb-card-text { font-size:13px; color:var(--ink-soft); margin:0 0 8px 0; }
+.nb-empty { font-size:13px; color:var(--steel); font-style:italic; padding:8px 0; }
+.nb-back-row { display:flex; justify-content:flex-start; margin-top:4px; }
+
+.floating-notepad { position:fixed; width:260px; background:#fffdf6; border:1px solid var(--line); border-radius:14px; box-shadow:0 10px 34px rgba(0,0,0,.25); z-index:400; overflow:hidden; opacity:0; transform:scale(0.85) translateY(14px); pointer-events:none; transition:opacity .35s cubic-bezier(.34,1.56,.64,1), transform .35s cubic-bezier(.34,1.56,.64,1); }
+.floating-notepad.show { opacity:1; transform:scale(1) translateY(0); pointer-events:auto; }
+.notepad-header { background:linear-gradient(160deg, var(--walnut-light), var(--walnut)); color:#fff; padding:9px 12px; font-family:'JetBrains Mono',monospace; font-size:12px; cursor:grab; display:flex; justify-content:space-between; align-items:center; }
+.notepad-header:active { cursor:grabbing; }
+.notepad-close { background:none; border:none; color:#fff; font-size:16px; cursor:pointer; padding:0 2px; }
+.notepad-body { padding:12px; }
+.notepad-textarea { width:100%; min-height:110px; border:1px solid var(--line); border-radius:8px; padding:9px; font-family:'Inter',sans-serif; font-size:13px; resize:vertical; background:#fffef9; color:#2a2620; }
+.notepad-saved-label { font-family:'JetBrains Mono',monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:.06em; color:var(--steel); margin:10px 0 6px 0; }
+.notepad-saved-list { max-height:130px; overflow-y:auto; display:flex; flex-direction:column; gap:6px; }
+.floating-notepad .nb-card-text { color:#4a4438; }
+.floating-notepad .nb-card-tag { color:#8b5e3c; }
+
+mark.user-highlight { background:rgba(201,151,100,0.4); border-bottom:2px solid var(--walnut); border-radius:2px; padding:0 1px; cursor:pointer; }
+.highlight-note { display:none; background:var(--paper-alt); border-left:3px solid var(--walnut); padding:8px 12px; margin:6px 0; border-radius:0 8px 8px 0; font-size:13.5px; color:var(--ink-soft); font-style:italic; }
+.highlight-note.open { display:block; animation:defIn .3s ease; }
+.hl-note-label { font-family:'JetBrains Mono',monospace; font-size:10px; text-transform:uppercase; letter-spacing:.06em; color:var(--walnut-deep); display:block; margin-bottom:3px; font-style:normal; }
+.select-annotate-btn { position:absolute; display:none; z-index:600; background:var(--walnut); color:#fff; border:none; padding:7px 13px; border-radius:20px; font-size:12.5px; font-family:'JetBrains Mono',monospace; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,.25); transform:translate(-50%,-100%); }
+.highlight-prompt { position:absolute; display:none; z-index:600; background:var(--paper); border:1.5px solid var(--walnut); border-radius:12px; padding:10px; box-shadow:0 6px 20px rgba(0,0,0,.25); width:220px; transform:translate(-50%,-100%); }
+.highlight-prompt textarea { width:100%; min-height:60px; border:1px solid var(--line); border-radius:7px; padding:7px; font-size:12.5px; font-family:'Inter',sans-serif; }
+.highlight-prompt .nb-row { margin-top:6px; }
+
+.settings-hex-btn { position:fixed; top:16px; right:16px; width:34px; height:34px; border:none; background:none; cursor:pointer; padding:0; z-index:400; transition:transform .25s ease, filter .2s ease; }
+.settings-hex-btn:hover { filter:drop-shadow(0 0 7px rgba(139,94,60,0.55)); transform:scale(1.15); }
+.settings-hex-btn.spin { animation:hexSpin .6s ease; }
+@keyframes hexSpin { from{transform:rotate(0);} to{transform:rotate(360deg);} }
+.settings-hex-btn svg { width:100%; height:100%; display:block; }
+
+.settings-overlay { position:fixed; inset:0; z-index:900; background-color: var(--paper); display:flex; align-items:center; justify-content:center; padding:24px; opacity:0; pointer-events:none; transition:opacity .35s ease; overflow:hidden; }
+.settings-overlay.open { opacity:1; pointer-events:auto; }
+.settings-panel { max-width:460px; width:100%; position:relative; z-index:2; }
+.settings-close { background:none; border:none; font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--steel); cursor:pointer; margin-bottom:20px; padding:0; transition:transform .1s; }
+.settings-close:hover { color:var(--walnut-deep); }
+.settings-panel h2 { font-size:26px; margin-bottom:6px; }
+.settings-panel h3 { font-size:14px; text-transform:uppercase; letter-spacing:.08em; color:var(--steel); margin-bottom:14px; }
+.theme-grid { display:flex; flex-direction:column; gap:10px; margin-bottom:10px; }
+.theme-option { display:flex; align-items:center; gap:14px; border:1.5px solid var(--line); border-radius:10px; padding:10px 14px; background:var(--paper); cursor:pointer; font-family:'Inter',sans-serif; font-size:14.5px; color:var(--ink); position:relative; transition:border-color .2s ease, transform .2s ease, background .2s ease; }
+.theme-option:hover { border-color:var(--walnut-light); transform:translateX(4px); }
+.theme-option.active { border-color:var(--walnut); background:var(--paper-alt); }
+.theme-swatch { width:42px; height:26px; border-radius:6px; border:1px solid var(--line); flex-shrink:0; }
+.theme-swatch.natural { background:linear-gradient(135deg, #1a1b1c 50%, #a97a4a 50%); }
+.theme-swatch.bw { background:linear-gradient(135deg, #ffffff 50%, #000000 50%); }
+.theme-option .check { margin-left:auto; opacity:0; color:var(--walnut-deep); transition:opacity .2s; }
+.theme-option .check svg { width:16px; height:16px; }
+.theme-option.active .check { opacity:1; }
+.bunny-wrap { position:relative; display:inline-block; margin-bottom:6px; }
+.bunny-btn { width:46px; height:46px; border-radius:50%; border:1.5px solid var(--line); background:var(--paper-alt); cursor:pointer; transition:transform .15s; display:flex; align-items:center; justify-content:center; }
+.bunny-btn svg { width:24px; height:24px; color:var(--walnut-deep); }
+.bunny-btn:hover { border-color:var(--walnut-light); }
+.bunny-bubble { position:absolute; left:56px; top:2px; background:var(--charcoal); color:var(--on-dark); padding:10px 14px; border-radius:12px; font-size:13px; width:200px; opacity:0; transform:scale(.85) translateX(-8px); transform-origin:left center; transition:all .25s ease; pointer-events:none; }
+.bunny-bubble.show { opacity:1; transform:scale(1) translateX(0); }
+.settings-hexfloat-a { position:absolute; top:10%; left:8%; width:70px; height:70px; opacity:0.06; animation:hexFloat 14s ease-in-out infinite; pointer-events:none; }
+.settings-hexfloat-b { position:absolute; bottom:12%; right:10%; width:55px; height:55px; opacity:0.06; animation:hexFloat 16s ease-in-out infinite; pointer-events:none; }
+
+.toast { position:fixed; bottom:90px; left:50%; transform:translateX(-50%) translateY(10px); background:var(--charcoal); color:var(--on-dark); padding:9px 18px; border-radius:20px; font-family:'JetBrains Mono',monospace; font-size:12.5px; opacity:0; transition:opacity .3s ease, transform .3s ease; z-index:950; pointer-events:none; max-width:80vw; text-align:center; display:inline-flex; align-items:center; gap:8px; }
+.toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+.toast svg { width:15px; height:15px; flex-shrink:0; }
+
+.egg-dot { background:none; border:none; cursor:pointer; width:15px; height:15px; padding:0; color:var(--ink); opacity:.35; transition:color .2s ease, opacity .2s ease, transform .2s ease; vertical-align:middle; margin-left:6px; }
+.egg-dot:hover { color:var(--walnut-light); opacity:1; transform:scale(1.15); }
+.egg-dot svg { width:100%; height:100%; }
+.egg-dot.found { color:var(--walnut); opacity:1; animation:eggPop .5s ease; }
+.challenge-reward-wrap { display:none; opacity:0; transform:scale(0.3) rotate(-30deg); pointer-events:none; }
+.challenge-reward-wrap.reveal { display:block; animation:challengeReveal .7s cubic-bezier(.34,1.56,.64,1) forwards; pointer-events:auto; }
+.challenge-reward-wrap.reveal .challenge-reward-hex { animation:challengeIdleGlow 2.2s ease-in-out infinite; animation-delay:.7s; }
+@keyframes challengeIdleGlow { 0%,100%{ filter:drop-shadow(0 0 0 rgba(139,94,60,0)); } 50%{ filter:drop-shadow(0 0 6px var(--walnut-glow)); } }
+@keyframes challengeReveal { 0%{opacity:0; transform:scale(0.3) rotate(-30deg);} 60%{opacity:1; transform:scale(1.25) rotate(8deg);} 100%{opacity:1; transform:scale(1) rotate(0);} }
+@keyframes eggPop { 0%{transform:scale(1);} 40%{transform:scale(1.5) rotate(15deg);} 70%{transform:scale(0.9) rotate(-8deg);} 100%{transform:scale(1) rotate(0);} }
+
+.article-header { max-width:720px; margin:0 auto; padding:56px 24px 40px 24px; }
+.eyebrow { font-family:'JetBrains Mono',monospace; font-size:12px; text-transform:uppercase; letter-spacing:0.14em; color:var(--walnut-light); display:block; margin-bottom:10px; }
+.article-title { font-size:42px; line-height:1.05; margin-bottom:14px; }
+.article-sub { font-size:16px; color:var(--ink-soft); max-width:55ch; }
+.byline { font-family:'JetBrains Mono',monospace; font-size:12.5px; color:var(--steel); margin-top:22px; }
+.toc { margin-top:30px; border-top:1px solid var(--line); padding-top:22px; }
+.toc-label { font-family:'JetBrains Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:0.1em; color:var(--steel); margin-bottom:10px; }
+.toc a { display:block; font-size:15px; color:var(--ink); text-decoration:none; padding:7px 0; border-bottom:1px dashed var(--line); transition:padding-left .25s ease, color .2s ease; }
+.toc a:hover { color:var(--walnut-deep); padding-left:8px; }
+.toc-num { font-family:'JetBrains Mono',monospace; color:var(--steel); margin-right:10px; font-size:13px; }
+
+.chapter { padding:70px 24px; opacity:0; transform:translateY(24px) scale(.985); transition:opacity .8s cubic-bezier(.2,.7,.3,1), transform .8s cubic-bezier(.2,.7,.3,1); position:relative; overflow:hidden; }
+.chapter.visible { opacity:1; transform:translateY(0) scale(1); }
+.chapter:nth-of-type(odd) { background:var(--paper); }
+.chapter:nth-of-type(even) { background:var(--paper-alt); }
+.chapter-inner { max-width:680px; margin:0 auto; position:relative; z-index:2; }
+.chapter-inner > * { opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease; }
+.chapter.visible .chapter-inner > * { opacity:1; transform:translateY(0); }
+.chapter.visible .chapter-inner > *:nth-child(1) { transition-delay:.05s; }
+.chapter.visible .chapter-inner > *:nth-child(2) { transition-delay:.12s; }
+.chapter.visible .chapter-inner > *:nth-child(3) { transition-delay:.19s; }
+.chapter.visible .chapter-inner > *:nth-child(4) { transition-delay:.26s; }
+.chapter.visible .chapter-inner > *:nth-child(5) { transition-delay:.33s; }
+.chapter.visible .chapter-inner > *:nth-child(n+6) { transition-delay:.38s; }
+.chapter h2 { font-size:30px; margin-bottom:18px; }
+.chapter h3 { font-size:18px; margin:30px 0 10px 0; }
+.chapter p { font-size:16px; color:var(--ink-soft); }
+.chapter p strong { color:var(--ink); }
+.chapter ul.plain { padding-left:20px; margin:0 0 16px 0; }
+.chapter ul.plain li { font-size:16px; color:var(--ink-soft); margin-bottom:8px; }
+
+.chapter-hex-float { position:absolute; opacity:0.045; pointer-events:none; z-index:1; animation:hexFloat 14s ease-in-out infinite; }
+.chapter-hex-float svg polygon { stroke:var(--walnut); }
+@keyframes hexFloat {
+  0%,100% { transform:translate(0,0) rotate(0deg); }
+  25% { transform:translate(10px,-16px) rotate(8deg); }
+  50% { transform:translate(-6px,10px) rotate(-6deg); }
+  75% { transform:translate(14px,6px) rotate(4deg); }
+}
+@keyframes breatheGlow {
+  0%,100% { box-shadow:0 3px 14px rgba(139,94,60,0.25); transform:scale(1); }
+  50% { box-shadow:0 3px 22px rgba(139,94,60,0.45); transform:scale(1.045); }
+}
+
+.term { cursor:pointer; border-bottom:1.5px dotted var(--charcoal); color:var(--ink); font-weight:600; white-space:nowrap; transition:color .15s; }
+.term .def { display:none; white-space:normal; font-weight:400; font-style:italic; font-size:0.88em; color:var(--walnut-deep); }
+.term.open .def { display:inline; animation:defIn .3s ease; }
+@keyframes defIn { from{opacity:0;} to{opacity:1;} }
+.term.open { white-space:normal; }
+
+.field-marker { display:inline-flex; align-items:center; gap:6px; background:none; border:1px solid var(--walnut-light); color:var(--walnut-deep); font-family:'JetBrains Mono',monospace; font-size:11.5px; padding:5px 11px; border-radius:18px; cursor:pointer; margin:6px 0 4px 0; transition:background .15s, transform .1s; opacity:.85; }
+.field-marker:hover { background:rgba(139,94,60,0.08); opacity:1; }
+.field-marker svg { width:13px; height:13px; flex-shrink:0; }
+.field-marker svg rect:first-child, .field-marker svg polygon { fill:var(--walnut); }
+.field-marker.bounced { animation:markerBounce .4s ease; }
+@keyframes markerBounce { 0%,100%{transform:scale(1);} 40%{transform:scale(.9) rotate(-4deg);} 70%{transform:scale(1.05) rotate(2deg);} }
+.field-note { max-height:0; overflow:hidden; opacity:0; transition:max-height .4s ease, opacity .4s ease, margin .4s ease; margin-top:0; }
+.field-note.open { max-height:260px; opacity:1; margin:10px 0 20px 0; }
+.field-note-inner { background:var(--paper); border-left:3px solid var(--walnut); padding:12px 16px; font-size:14.5px; color:var(--ink-soft); border-radius:0 8px 8px 0; }
+.field-note-inner .fn-label { font-family:'JetBrains Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:var(--walnut-deep); display:block; margin-bottom:4px; }
+
+.duo { display:flex; flex-direction:column; gap:22px; margin:20px 0; }
+.duo > * { min-width:0; }
+@media (min-width:760px) { .duo { flex-direction:row; } .duo > * { flex:1; } }
+
+.field { margin-bottom:18px; }
+.field label { display:block; font-family:'JetBrains Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:var(--steel); margin-bottom:6px; }
+.field input[type=range] { width:100%; -webkit-appearance:none; appearance:none; background:transparent; cursor:pointer; }
+.field input[type=range]:focus { outline:none; }
+.field input[type=range]::-webkit-slider-runnable-track { height:8px; border-radius:5px; background-color:var(--paper-alt); border:1px solid var(--line); }
+.field input[type=range]::-moz-range-track { height:8px; border-radius:5px; background:var(--paper-alt); border:1px solid var(--line); }
+.field input[type=range]::-moz-range-progress { height:8px; border-radius:5px; background:linear-gradient(180deg, var(--walnut-light), var(--walnut)); }
+.field input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; appearance:none; width:16px; height:16px; margin-top:-4px; border-radius:50%; background:var(--walnut); cursor:pointer; border:2px solid var(--paper); box-shadow:0 0 0 1px var(--walnut); transition:background .15s ease, box-shadow .15s ease; }
+.field input[type=range]:hover::-webkit-slider-thumb { background:var(--walnut-deep); }
+.field input[type=range]:focus::-webkit-slider-thumb, .field input[type=range]:active::-webkit-slider-thumb { box-shadow:0 0 0 4px var(--walnut-glow); }
+.field input[type=range]::-moz-range-thumb { width:16px; height:16px; border-radius:50%; background:var(--walnut); cursor:pointer; border:2px solid var(--paper); transition:background .15s ease, box-shadow .15s ease; }
+.field input[type=range]:hover::-moz-range-thumb { background:var(--walnut-deep); }
+.field input[type=range]:focus::-moz-range-thumb, .field input[type=range]:active::-moz-range-thumb { box-shadow:0 0 0 4px var(--walnut-glow); }
+.readout { background:var(--charcoal); color:var(--on-dark); border-radius:10px; padding:16px 18px; transition:background .3s ease, color .3s ease; }
+.readout .lbl { font-size:11px; text-transform:uppercase; letter-spacing:0.08em; opacity:.7; margin-bottom:4px; }
+.readout .val { font-family:'JetBrains Mono',monospace; font-size:24px; font-weight:600; }
+.readout.wood-readout { background:var(--walnut-deep); }
+.readout.win { background:var(--win-bg); }
+.challenge-tag { font-family:'JetBrains Mono',monospace; font-size:12px; background:var(--paper-alt); border:1px dashed var(--walnut-light); color:var(--walnut-deep); border-radius:8px; padding:8px 12px; display:flex; align-items:center; gap:8px; margin-bottom:14px; }
+.challenge-tag svg { width:15px; height:15px; flex-shrink:0; }
+#rocketIcon { opacity:0; transition:opacity .3s ease; }
+#rocketIcon.show { opacity:1; }
+@keyframes rocketLaunch { 0%{transform:translateY(0) scale(1);} 30%{transform:translateY(-5px) scale(1.18);} 100%{transform:translateY(-2px) scale(1);} }
+#rocketIcon.launch { animation:rocketLaunch .5s ease; }
+.verdict-row { display:flex; align-items:center; gap:8px; font-size:14px; margin-top:12px; font-weight:600; }
+.verdict-row svg { width:18px; height:18px; flex-shrink:0; }
+.v-good { color:var(--verdict-good); }
+.v-bad { color:var(--verdict-bad); }
+.text-swap { animation:textFade .4s ease; }
+@keyframes textFade { 0%{opacity:0; transform:translateY(4px);} 100%{opacity:1; transform:translateY(0);} }
+
+svg text { font-family:'JetBrains Mono',monospace; }
+
+.check-list { list-style:none; padding:0; margin:20px 0; }
+.check-list li { padding:10px 0; border-bottom:1px solid var(--line); }
+.check-native { position:absolute; opacity:0; width:0; height:0; }
+.check-label { display:flex; gap:12px; align-items:flex-start; cursor:pointer; font-size:15px; color:var(--ink-soft); }
+.custom-box { width:22px; height:22px; border:2px solid var(--walnut); border-radius:6px; flex-shrink:0; display:flex; align-items:center; justify-content:center; margin-top:1px; transition:transform .15s ease, border-color .15s ease; background:var(--paper); }
+.check-svg { width:14px; height:14px; }
+.check-svg path { fill:none; stroke:var(--walnut-deep); stroke-width:3; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:22; stroke-dashoffset:22; transition:stroke-dashoffset .3s ease .05s; }
+.check-native:checked + .check-label .check-svg path { stroke-dashoffset:0; }
+.check-native:checked + .check-label .custom-box { animation:checkPop .35s ease; border-color:var(--walnut-deep); }
+@keyframes checkPop { 0%{transform:scale(1);} 45%{transform:scale(1.3);} 100%{transform:scale(1);} }
+
+.signature-footer { padding:90px 24px 70px 24px; text-align:center; background:var(--paper); color:var(--ink); transition:background .4s ease, color .4s ease; }
+.sig-hex-btn { background:none; border:none; cursor:pointer; padding:0; margin:0 auto 22px auto; display:block; transition:transform .2s ease; }
+.sig-hex-btn:hover { transform:scale(1.12) rotate(8deg); }
+.sig-hex { width:40px; height:40px; }
+.thank-you-line { color:var(--ink); opacity:0.7; font-size:15px; max-width:44ch; margin:0 auto 30px auto; }
+.sig-name { font-size:46px; font-family:'Space Grotesk',sans-serif; font-weight:700; letter-spacing:0.03em; }
+.final-statement { margin-top:36px; font-size:16px; color:var(--ink); opacity:0.85; max-width:44ch; margin-left:auto; margin-right:auto; }
+.final-word { display:block; margin-top:10px; font-family:'Space Grotesk',sans-serif; font-size:22px; font-weight:700; color:var(--ink); letter-spacing:.04em; }
+.sig-easter { display:none; margin-top:24px; color:#ffb6d9; font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:26px; }
+.sig-easter.show { display:block; animation:popIn .5s cubic-bezier(.34,1.56,.64,1); }
+@keyframes popIn { from{opacity:0; transform:scale(.6);} to{opacity:1; transform:scale(1);} }
+
+@media (max-width:480px) {
+  .article-title { font-size:32px; }
+  .cover-name { font-size:48px; }
+  .chapter h2 { font-size:25px; }
+}
+</style>
+</head>
+<body class="locked">
+
+<section id="cover">
+  <div class="cover-inner">
+    <svg class="hexlogo" viewBox="0 0 100 100">
+      <polygon points="50,6 91,28 91,72 50,94 9,72 9,28" fill="#fafaf8" stroke="#1c1c1c" stroke-width="5"/>
+      <circle cx="50" cy="50" r="11" fill="#1c1c1c"/>
+    </svg>
+    <h1 class="cover-name">NJ</h1>
+    <p class="cover-tag">a field guide to brains, machines, and the space between them</p>
+    <div class="marker-wrap" id="markerWrap" role="button" tabindex="0" aria-label="Tap the marker to begin reading">
+      <svg class="marker-svg" id="markerSvg" viewBox="0 0 110 40">
+        <rect x="0" y="13" width="12" height="14" rx="2" class="pencil-tipdark"/>
+        <rect x="0" y="13" width="12" height="4" class="pencil-tip"/>
+        <rect x="11" y="12" width="55" height="16" rx="2.5" fill="#f5f2ec" stroke="#5e3f28" stroke-width="1.2"/>
+        <rect x="11" y="12" width="55" height="5" rx="2" fill="#ffffff" opacity="0.7"/>
+        <line x1="30" y1="12" x2="30" y2="28" class="pencil-line" stroke-width="0.8"/>
+        <line x1="50" y1="12" x2="50" y2="28" class="pencil-line" stroke-width="0.8"/>
+        <polygon points="66,12 96,20 66,28" class="pencil-hi"/>
+        <polygon points="66,15 88,20 66,25" class="pencil-body"/>
+        <polygon points="88,18.3 100,20 88,21.7" class="pencil-cap"/>
+        <line x1="72" y1="16" x2="82" y2="18.2" stroke="#5e3f28" stroke-width="0.6" opacity="0.6"/>
+        <line x1="72" y1="24" x2="82" y2="21.8" stroke="#5e3f28" stroke-width="0.6" opacity="0.6"/>
+      </svg>
+    </div>
+    <p class="marker-hint">tap the marker</p>
+  </div>
+</section>
+
+<button class="settings-hex-btn" id="settingsHexBtn" title="Settings" aria-label="Open settings">
+  <svg viewBox="0 0 100 100">
+    <polygon points="50,8 86.4,29 86.4,71 50,92 13.6,71 13.6,29" fill="#ffffff" stroke="#000000" stroke-width="6"/>
+    <circle cx="50" cy="50" r="13" fill="#000000" stroke="none"/>
+  </svg>
+</button>
+
+<div class="settings-overlay" id="settingsOverlay" aria-hidden="true">
+  <div class="settings-hexfloat-a"><svg viewBox="0 0 100 100"><polygon points="50,6 91,28 91,72 50,94 9,72 9,28" fill="none" stroke="var(--walnut)" stroke-width="4"/></svg></div>
+  <div class="settings-hexfloat-b"><svg viewBox="0 0 100 100"><polygon points="50,6 91,28 91,72 50,94 9,72 9,28" fill="none" stroke="var(--walnut)" stroke-width="4"/></svg></div>
+  <div class="settings-panel">
+    <button class="settings-close" id="settingsClose">&larr; Back to article</button>
+    <h2>Settings</h2>
+    <h3 style="margin-top:24px;">Theme</h3>
+    <div class="theme-grid" id="themeGrid">
+      <button class="theme-option active" data-theme="natural"><span class="theme-swatch natural"></span>Natural<span class="check"><svg viewBox="0 0 20 20"><path d="M4 10 L8 14 L16 5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+      <button class="theme-option" data-theme="bw"><span class="theme-swatch bw"></span>Black &amp; White<span class="check"><svg viewBox="0 0 20 20"><path d="M4 10 L8 14 L16 5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+    </div>
+    <h3 style="margin-top:30px;">Just for fun</h3>
+    <div class="bunny-wrap">
+      <button class="bunny-btn" id="bunnyBtn" aria-label="Fun fact">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+          <ellipse cx="9" cy="5.5" rx="2.3" ry="5.8" fill="currentColor" fill-opacity="0.15"/>
+          <ellipse cx="15" cy="5.5" rx="2.3" ry="5.8" fill="currentColor" fill-opacity="0.15"/>
+          <ellipse cx="9" cy="5.8" rx="1" ry="4" fill="currentColor" fill-opacity="0.3" stroke="none"/>
+          <ellipse cx="15" cy="5.8" rx="1" ry="4" fill="currentColor" fill-opacity="0.3" stroke="none"/>
+          <circle cx="12" cy="15.5" r="6.5" fill="currentColor" fill-opacity="0.15"/>
+          <circle cx="9.4" cy="14.3" r="1" fill="currentColor" stroke="none"/>
+          <circle cx="14.6" cy="14.3" r="1" fill="currentColor" stroke="none"/>
+          <path d="M10.8 17 L13.2 17 L12 18.4 Z" fill="currentColor" stroke="none"/>
+          <path d="M12 18.4 Q11.3 19.3 10.4 19" stroke-width="1" stroke-linecap="round"/>
+          <path d="M12 18.4 Q12.7 19.3 13.6 19" stroke-width="1" stroke-linecap="round"/>
+          <path d="M8.5 17.5 L5.3 16.8 M8.5 18.3 L5.1 18.3" stroke-width="0.8" stroke-linecap="round" opacity="0.6"/>
+          <path d="M15.5 17.5 L18.7 16.8 M15.5 18.3 L18.9 18.3" stroke-width="0.8" stroke-linecap="round" opacity="0.6"/>
+        </svg>
+      </button>
+      <div class="bunny-bubble" id="bunnyBubble">Do you know that some rabbits are blind?</div>
+    </div>
+  </div>
+</div>
+
+<button class="select-annotate-btn" id="selectAnnotateBtn">+ Note</button>
+<div class="highlight-prompt" id="highlightPrompt">
+  <textarea id="highlightPromptText" placeholder="What's your note?"></textarea>
+  <div class="nb-row"><button class="nb-btn" id="highlightPromptSave">Save</button><button class="nb-btn ghost" id="highlightPromptCancel">Cancel</button></div>
+</div>
+
+<section id="article" aria-hidden="true">
+  <div class="scroll-track" id="scrollTrack">
+    <div class="scroll-line"></div>
+    <div class="scroll-fill" id="scrollFill"></div>
+    <div class="scroll-plane" id="scrollPlane">
+      <div class="scroll-plane-bob">
+        <svg viewBox="0 0 24 24">
+          <g transform="rotate(90 12 12)">
+            <path d="M2 14 L11 10.5 L11 13 L2 15.5 Z" fill="#c9c9c9"/>
+            <path d="M22 14 L13 10.5 L13 13 L22 15.5 Z" fill="#c9c9c9"/>
+            <path d="M8 20.5 L11 19 L11 20.5 L8 22 Z" fill="#c9c9c9"/>
+            <path d="M16 20.5 L13 19 L13 20.5 L16 22 Z" fill="#c9c9c9"/>
+            <path d="M12 1.5 L13.3 7 L13.3 19 L12 22.5 L10.7 19 L10.7 7 Z" fill="#fafafa" stroke="#6e6e6e" stroke-width="0.6"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <nav class="margin-nav" id="marginNav">
+    <a href="#ch1" title="What Even Is Engineering?">01</a>
+    <a href="#ch2" title="Where Psychology Meets Engineering">02</a>
+    <a href="#ch3" title="Flight Mechanics">03</a>
+    <a href="#ch4" title="Human Factors in Deep Space">04</a>
+    <a href="#ch5" title="Try It Yourself">05</a>
+    <a href="#ch6" title="Is This For You?">06</a>
+  </nav>
+
+  <div class="chapter-fab-wrap">
+    <div class="chapter-fab-panel" id="fabPanel">
+      <a href="#ch1">01 · What Even Is Engineering?</a>
+      <a href="#ch2">02 · Psychology Meets Engineering</a>
+      <a href="#ch3">03 · Flight Mechanics</a>
+      <a href="#ch4">04 · Human Factors in Deep Space</a>
+      <a href="#ch5">05 · Try It Yourself</a>
+      <a href="#ch6">06 · Is This For You?</a>
+    </div>
+    <button class="chapter-fab" id="fabBtn" aria-label="Jump to a chapter">&#9776;</button>
+  </div>
+
+  <div class="notebook-wrap">
+    <div class="notebook-panel" id="notebookPanel">
+      <div class="notebook-view" id="viewMenu">
+        <p class="nb-hint">Tip: select any text in the article to highlight it and attach a note. Dotted underlined words anywhere in the article can be tapped for a quick definition.</p>
+        <button class="nb-item" data-go="chapternote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20 L4 16 L15 5 L19 9 L8 20 Z"/><path d="M13 7 L17 11"/></svg>Chapter note</button>
+        <button class="nb-item" data-go="mynotes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8 H16 M8 12 H16 M8 16 H12"/></svg>My notepad</button>
+        <button class="nb-item" data-go="fieldnotes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2 L12 14 M12 14 L8 18 L12 22 L16 18 Z"/><circle cx="12" cy="6" r="3"/></svg>Field notes</button>
+      </div>
+      <div class="notebook-view" id="viewChapterNote" hidden>
+        <p class="nb-sub" id="annotateChapterLabel">Chapter —</p>
+        <textarea id="annotateText" class="nb-textarea" placeholder="Jot something down about this part..."></textarea>
+        <div class="nb-row"><button class="nb-btn" id="annotateSave">Save</button><button class="nb-btn ghost" id="annotateBack">Back</button></div>
+      </div>
+      <div class="notebook-view" id="viewMynotes" hidden>
+        <div id="notesList" class="nb-list"></div>
+        <div class="nb-back-row"><button class="nb-btn ghost" id="mynotesBack">Back</button></div>
+      </div>
+      <div class="notebook-view" id="viewFieldnotes" hidden>
+        <p class="nb-sub">Scroll for all field notes</p>
+        <div id="fieldNotesList" class="nb-list"></div>
+        <div class="nb-back-row"><button class="nb-btn ghost" id="fieldnotesBack">Back</button></div>
+      </div>
+    </div>
+    <button class="notebook-btn" id="notebookBtn" aria-label="Open your field notebook">
+      <svg viewBox="0 0 110 40">
+        <rect x="0" y="13" width="12" height="14" rx="2" class="pencil-tipdark"/>
+        <rect x="0" y="13" width="12" height="4" class="pencil-tip"/>
+        <rect x="11" y="12" width="55" height="16" rx="2.5" fill="#f5f2ec" stroke="#5e3f28" stroke-width="1.2"/>
+        <rect x="11" y="12" width="55" height="5" rx="2" fill="#ffffff" opacity="0.7"/>
+        <polygon points="66,12 96,20 66,28" class="pencil-hi"/>
+        <polygon points="66,15 88,20 66,25" class="pencil-body"/>
+        <polygon points="88,18.3 100,20 88,21.7" class="pencil-cap"/>
+      </svg>
+    </button>
+  </div>
+
+  <div class="floating-notepad" id="floatingNotepad" style="left:24px; top:90px;">
+    <div class="notepad-header" id="notepadHeader">My Notepad<button class="notepad-close" id="notepadClose">&times;</button></div>
+    <div class="notepad-body">
+      <textarea class="notepad-textarea" id="notepadTextarea" placeholder="Write anything as you read..."></textarea>
+      <div class="notepad-saved-label">Saved notes</div>
+      <div class="notepad-saved-list" id="notepadSavedList"></div>
+    </div>
+  </div>
+
+  <header class="article-header">
+    <span class="eyebrow">An illustrated field guide</span>
+    <h1 class="article-title">The Human Factor</h1>
+    <p class="article-sub">Aerospace engineering gets taught like it's pure physics. It isn't. Every rule in this guide exists because a machine had to work in the hands of a human — and humans come with limits physics doesn't have to think about. So this guide puts both subjects in the same room.</p>
+    <p class="byline">field notes by NJ</p>
+    <div class="toc">
+      <div class="toc-label">Jump to a chapter</div>
+      <a href="#ch1"><span class="toc-num">01</span>What Even Is Engineering?</a>
+      <a href="#ch2"><span class="toc-num">02</span>Where Psychology Meets Engineering</a>
+      <a href="#ch3"><span class="toc-num">03</span>Flight Mechanics</a>
+      <a href="#ch4"><span class="toc-num">04</span>Human Factors in Deep Space</a>
+      <a href="#ch5"><span class="toc-num">05</span>Try It Yourself</a>
+      <a href="#ch6"><span class="toc-num">06</span>Is This For You?</a>
+    </div>
+  </header>
+
+  <section class="chapter" id="ch1"><div class="chapter-hex-float" style="top:12%; right:8%; width:90px; height:90px;" aria-hidden="true"><svg viewBox="0 0 100 100"><polygon points="50,6 91,28 91,72 50,94 9,72 9,28" fill="none" stroke-width="4"/></svg></div><div class="chapter-inner">
+    <span class="eyebrow">01</span>
+    <h2>What Even Is Engineering?</h2>
+    <p>Here's the short version: scientists figure out how the universe behaves. Engineers take that knowledge and force it into something that actually works — on a deadline, on a budget, without exploding. One job is about being right. The other is about being <em>usable</em>, which is a lot harder than it sounds.</p>
+    <p>A scientist might discover exactly how a metal weakens under extreme heat. An engineer has to take that discovery and decide precisely how thick a reentry heat shield needs to be — thick enough to survive, but not so thick the extra weight makes the whole rocket impossible to launch in the first place. That trade-off is the entire job in miniature.</p>
+    <p>Bridges hold cars up without anyone thinking about it. Phones survive a pocket, a couch cushion, and an unfortunate number of toilet-related incidents. Roller coasters flip you upside down at 60 miles an hour and — this part's on the engineer, not luck — you don't end up in the parking lot.</p>
+    <p>Now take that same job and do it somewhere air barely exists, or doesn't exist at all. That's <span class="term">aerospace engineering<span class="def"> — the branch of engineering focused on things that fly through the air or leave the atmosphere entirely, like planes, rockets, and spacecraft</span></span>, and it's considered one of the hardest branches for a simple reason: weight is the enemy of everything. Every gram has to be dragged, lifted, or launched.</p>
+
+    <h3>The many flavors of aerospace engineering</h3>
+    <ul class="plain">
+      <li><strong>Aerodynamics</strong> — how air moves around a shape, and how to use that to your advantage instead of fighting it</li>
+      <li><strong>Propulsion</strong> — the engines and fuel systems that actually push a vehicle forward</li>
+      <li><strong>Structures</strong> — keeping the whole thing strong enough to survive stress, heat, and vibration, without adding weight it doesn't need</li>
+      <li><strong>Avionics &amp; guidance</strong> — the sensors, computers, and navigation systems that act as the vehicle's nervous system</li>
+    </ul>
+    <p>Most real aerospace projects need all four working together at once, which is part of why teams — not lone geniuses — build these things. And unlike a lot of other engineering, mistakes here are unusually expensive to fix. A bug in an app gets patched in the next update. A flaw in a rocket already sitting on a launch pad usually has to be caught <em>before</em> liftoff, because there often isn't an "after" to go back and fix it in.</p>
+
+    <button class="field-marker" onclick="toggleNote(this)">
+      <svg viewBox="0 0 100 40"><rect x="4" y="12" width="70" height="16" rx="4"/><polygon points="74,12 92,20 74,28" fill="#5e3f28"/></svg>
+      field note
+    </button>
+    <div class="field-note"><div class="field-note-inner">
+      <span class="fn-label">fun fact</span>
+      On most rockets, roughly 90% of everything sitting on the launch pad is fuel it's about to burn in the next few minutes. The actual spacecraft — the part that does anything useful — is often a sliver of the whole vehicle.
+    </div></div>
+    <p style="text-align:right;"><button class="egg-dot" onclick="foundEgg(this)" data-egg-id="hidden1" aria-label="hidden hexagon"><svg viewBox="0 0 100 100"><polygon points="50,10 85,30 85,70 50,90 15,70 15,30" fill="none" stroke="currentColor" stroke-width="8"/><circle cx="50" cy="50" r="12" fill="currentColor"/></svg></button></p>
+  </div></section>
+
+  <section class="chapter" id="ch2"><div class="chapter-hex-float" style="top:65%; right:10%; width:50px; height:50px; animation-duration:15s;" aria-hidden="true"><svg viewBox="0 0 100 100"><polygon points="50,6 91,28 91,72 50,94 9,72 9,28" fill="none" stroke-width="4"/></svg></div><div class="chapter-inner">
+    <span class="eyebrow">02</span>
+    <h2>Where Psychology Meets Engineering</h2>
+    <p>Machines don't design themselves, fly themselves, or usually fail entirely on their own. A human built it. A human is flying it, or watching it from a control room. Human brains come with quirks baked in from birth — shaky memory under stress, social pressure to agree, getting comfortable with risk that hasn't bitten anyone yet. Good engineering treats those quirks as a design requirement, not an inconvenience to complain about.</p>
+
+    <h3>The checklist trick</h3>
+    <p>Pilots run through a checklist even for routine flights they've done a thousand times. That's not because they're bad at their jobs — it's the opposite. <span class="term">Human factors engineering<span class="def"> — designing tools and systems around how people actually think and behave, quirks included, instead of how we wish they did</span></span> starts from the assumption that memory is unreliable under pressure no matter how skilled you are. So instead of trusting a brain to remember everything, engineers built a system that doesn't need to.</p>
+
+    <button class="field-marker" onclick="toggleNote(this)">
+      <svg viewBox="0 0 100 40"><rect x="4" y="12" width="70" height="16" rx="4"/><polygon points="74,12 92,20 74,28" fill="#5e3f28"/></svg>
+      field note
+    </button>
+    <div class="field-note"><div class="field-note-inner">
+      <span class="fn-label">fun fact</span>
+      Aviation checklists became standard practice after early investigators realized even highly trained, experienced pilots could forget a single step under pressure. The lesson wasn't "try harder to remember" — it was "never trust memory alone again."
+    </div></div>
+
+    <h3>Why planes have more than one of everything</h3>
+    <p>Multiple computers. Multiple sensors. Backup hydraulic systems doing the exact same job as the main one. That's <strong>redundancy</strong>, and it exists because both the machine <em>and</em> the human running it can mess up — so the design assumes a failure will happen eventually and builds in a second chance. Quick myth-buster: the tail wing at the back of a plane isn't there because the front is heavier from crew and passengers. It's there for control — without it, the wing's lift would keep trying to pitch the nose up or down, and the pilot would spend the whole flight fighting the plane instead of flying it. Stability isn't a bonus feature. It's what makes a machine something a human can actually operate.</p>
+
+    <h3>Color, sound, and the cockpit</h3>
+    <p>Even small design choices are built around human psychology on purpose. Warning lights are red because red is one of the most attention-grabbing colors there is — partly biology, partly centuries of "red means danger." Your eyes snap to it before you even think about it. Cockpit alarms are pitched and spaced deliberately too, so a pilot can tell "this is routine" apart from "this needs you right now" without even fully processing the words yet. None of that is decoration. It's engineering aimed at a brain under stress, not a brain reading calmly at a desk.</p>
+
+    <h3>When humans get it wrong anyway</h3>
+    <p>Sometimes the psychology doesn't help the engineering — it quietly undermines it. Three patterns show up again and again in aerospace history:</p>
+    <p><strong>Schedule pressure</strong> turns known problems invisible. If a flaw doesn't cause a disaster the first few times, it stops feeling dangerous and starts feeling normal — engineers call this drift <span class="term">normalization of deviance<span class="def"> — when something risky keeps "getting away with it" until a team stops treating it as risky at all</span></span>.</p>
+    <p><strong><span class="term">Groupthink<span class="def"> — when a tight-knit group quietly agrees instead of raising doubts, to avoid friction or feeling like the odd one out</span></span></strong> shows up in teams that work closely for years. Nobody wants to be the one person in the room saying "wait, I think this part is broken" — it's the same instinct as staying quiet in a group project when you suspect something's off.</p>
+    <p><strong>Overconfidence</strong> grows the more times something works. The safer a system feels, the less anyone double-checks it — right up until the one time it doesn't work.</p>
+    <p>These three patterns are some of the most thoroughly studied case studies in engineering, largely because of the official investigations following the two U.S. Space Shuttle losses — Challenger in 1986 and Columbia in 2003. Not brought up here for the tragedy of it, but because both investigations came back with the same conclusion: the hardware alone didn't decide the outcome. Human judgment did.</p>
+
+    <h3>Building systems that expect humans to be human</h3>
+    <p>The encouraging part: engineering has actually learned from this. Modern pre-flight briefings are structured to explicitly invite dissent, so raising a concern doesn't feel like breaking the group. Simulator training deliberately throws rare, worst-case failures at pilots and astronauts long before they'd ever meet one for real, so overconfidence has less room to grow unchecked. Many teams now even assign someone the deliberate job of arguing against the plan in a review — a built-in "devil's advocate" role, specifically so groupthink has a harder time taking hold. And plenty of aerospace teams run blameless reviews after any close call — the goal isn't to find someone to blame, it's to make sure people report mistakes honestly instead of hiding them out of fear. All of that is engineering a solution to a psychology problem. Which, honestly, is the whole point of this guide.</p>
+
+    <button class="field-marker" onclick="toggleNote(this)">
+      <svg viewBox="0 0 100 40"><rect x="4" y="12" width="70" height="16" rx="4"/><polygon points="74,12 92,20 74,28" fill="#5e3f28"/></svg>
+      field note
+    </button>
+    <div class="field-note"><div class="field-note-inner">
+      <span class="fn-label">fun fact</span>
+      Many aerospace organizations now deliberately assign someone in review meetings the job of arguing against the current plan, on purpose, every time — giving dissent an official seat at the table instead of relying on someone bravely volunteering to be the outlier.
+    </div></div>
+  </div></section>
+
+  <section class="chapter" id="ch3"><div class="chapter-hex-float" style="bottom:8%; left:5%; width:70px; height:70px; animation-duration:17s;" aria-hidden="true"><svg viewBox="0 0 100 100"><polygon points="50,6 91,28 91,72 50,94 9,72 9,28" fill="none" stroke-width="4"/></svg></div><div class="chapter-inner">
+    <span class="eyebrow">03</span>
+    <h2>Flight Mechanics</h2>
+    <p>Zoom all the way out and everything that flies — a paper airplane, a 747, the space shuttle — is really just four forces arguing with each other at the same time.</p>
+
+    <svg viewBox="0 0 300 300" style="width:100%; max-width:400px; display:block; margin:20px auto; background:var(--paper); border-radius:12px; border:1px solid var(--line);">
+      <line x1="20" y1="280" x2="280" y2="280" stroke="var(--line)" stroke-width="1" stroke-dasharray="5 4"/>
+      <text x="150" y="294" text-anchor="middle" font-size="9" fill="var(--steel)" font-family="'JetBrains Mono',monospace" letter-spacing="0.05em">GROUND REFERENCE</text>
+      <g fill="var(--ink)">
+        <ellipse cx="148" cy="130" rx="58" ry="9"/>
+        <path d="M 90,123 Q 76,126 72,130 Q 76,134 90,137 Q 97,130 90,123 Z"/>
+        <path d="M 126,130 Q 138,107 154,92 Q 161,93 165,96 Q 152,111 138,130 Q 152,149 165,164 Q 161,167 154,168 Q 138,153 126,130 Z"/>
+        <path d="M 196,130 Q 205,120 214,116 Q 217,117 220,119 Q 211,124 203,130 Q 211,136 220,141 Q 217,143 214,144 Q 205,140 196,130 Z"/>
+        <path d="M 200,130 Q 206,129 213,130 Q 210,119 207,108 Q 203,119 200,130 Z"/>
+      </g>
+      <path d="M 100,125 Q 112,119 130,122" stroke="var(--paper)" stroke-width="1.5" fill="none" opacity="0.65"/>
+      <line x1="140" y1="126" x2="158" y2="102" stroke="var(--paper)" stroke-width="1" opacity="0.4"/>
+      <line x1="140" y1="134" x2="158" y2="158" stroke="var(--paper)" stroke-width="1" opacity="0.4"/>
+      <circle cx="145" cy="111" r="2.6" fill="var(--paper)" opacity="0.75"/>
+      <circle cx="145" cy="149" r="2.6" fill="var(--paper)" opacity="0.75"/>
+      <circle cx="150" cy="130" r="4" fill="none" stroke="var(--ink)" stroke-width="1" stroke-dasharray="2 2" opacity="0.7"/>
+      <line x1="150" y1="130" x2="150" y2="30" stroke="var(--walnut-light)" stroke-width="3"/>
+      <line x1="140" y1="80" x2="160" y2="80" stroke="var(--walnut-light)" stroke-width="1.5" opacity="0.6"/>
+      <polygon points="150,30 144,44 156,44" fill="var(--walnut-light)"/>
+      <text x="150" y="20" text-anchor="middle" font-size="12" font-weight="600" fill="var(--walnut-light)">LIFT</text>
+      <line x1="150" y1="130" x2="150" y2="230" stroke="var(--steel)" stroke-width="3"/>
+      <line x1="140" y1="180" x2="160" y2="180" stroke="var(--steel)" stroke-width="1.5" opacity="0.6"/>
+      <polygon points="150,230 144,216 156,216" fill="var(--steel)"/>
+      <text x="150" y="248" text-anchor="middle" font-size="12" font-weight="600" fill="var(--steel)">WEIGHT</text>
+      <line x1="150" y1="130" x2="245" y2="130" stroke="var(--brass)" stroke-width="3"/>
+      <line x1="205" y1="120" x2="205" y2="140" stroke="var(--brass)" stroke-width="1.5" opacity="0.6"/>
+      <polygon points="245,130 231,124 231,136" fill="var(--brass)"/>
+      <text x="268" y="134" text-anchor="middle" font-size="12" font-weight="600" fill="var(--brass)">DRAG</text>
+      <line x1="150" y1="130" x2="55" y2="130" stroke="var(--walnut-deep)" stroke-width="3"/>
+      <line x1="95" y1="120" x2="95" y2="140" stroke="var(--walnut-deep)" stroke-width="1.5" opacity="0.6"/>
+      <polygon points="55,130 69,124 69,136" fill="var(--walnut-deep)"/>
+      <text x="27" y="134" text-anchor="middle" font-size="12" font-weight="600" fill="var(--walnut-deep)">THRUST</text>
+    </svg>
+
+    <p><strong>Thrust</strong> is the push from an engine, shoving the vehicle forward. <strong>Drag</strong> is the air fighting back against that motion. <strong>Weight</strong> is gravity, pulling down on everything, always. <strong>Lift</strong> is the upward force a wing generates to cancel weight out, and it comes from a wing being shaped and tilted so it shoves air downward — by Newton's third law, the air shoves back, and "back" happens to be up.</p>
+
+    <h3>Why fast things are shaped the way they are</h3>
+    <p>Drag isn't one single force — it's air molecules bumping and tumbling against a shape instead of sliding smoothly past it. A pointed nose cone, a sleek fuselage, a swept wing: all of it exists to keep air flowing in one clean direction instead of tangling into turbulence, which wastes energy and shakes the whole vehicle. Engineers even have a number for this, the <strong>drag coefficient</strong>, that basically scores how "slippery" a shape is through the air.</p>
+    <p>Here's the twist: rockets barely care about lift at all. A rocket climbing straight up isn't trying to generate lift from wings — it's a pure fight between thrust and weight, muscled through by raw engine power. Only once it's tipped over and moving fast enough sideways does something new take over: instead of needing lift to stay up, it just moves forward fast enough to keep missing the ground as it falls. That idea — falling, and missing — is exactly what an orbit turns out to be, and it's coming back later in this guide.</p>
+
+    <button class="field-marker" onclick="toggleNote(this)">
+      <svg viewBox="0 0 100 40"><rect x="4" y="12" width="70" height="16" rx="4"/><polygon points="74,12 92,20 74,28" fill="#5e3f28"/></svg>
+      field note
+    </button>
+    <div class="field-note"><div class="field-note-inner">
+      <span class="fn-label">fun fact</span>
+      Common misconception: rockets don't work by "pushing against the air," which is exactly why they still work perfectly fine in the vacuum of space where there's no air at all. A rocket pushes against its own exhaust — Newton's third law in its purest form.
+    </div></div>
+
+    <h3>Try tilting a wing</h3>
+    <p>The tilt of a wing into oncoming air is called <span class="term">angle of attack<span class="def"> — how many degrees a wing is tipped relative to the air flowing past it</span></span>. More tilt usually means more lift — until it doesn't.</p>
+    <div class="duo">
+      <div>
+        <div class="field">
+          <label>Angle of attack: <span id="aoaVal" class="mono">6</span>&deg;</label>
+          <input type="range" id="aoaSlider" min="-5" max="20" value="6">
+        </div>
+        <div class="readout">
+          <div class="lbl">Lift coefficient (simplified)</div>
+          <div class="val mono" id="clOut">—</div>
+        </div>
+        <p id="stallNote" style="font-size:13.5px; color:var(--walnut-deep); margin-top:10px; display:none;">
+          <svg viewBox="0 0 24 24" style="width:14px;height:14px;vertical-align:-2px;" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 L22 20 L2 20 Z" stroke-linejoin="round"/><path d="M12 9 L12 14" stroke-linecap="round"/><circle cx="12" cy="17" r="0.6" fill="currentColor"/></svg>
+          Past ~15°, airflow separates from the wing. Engineers call this a <strong>stall</strong> — a very calm word for a very not-calm moment, and one every pilot trains for over and over so it never feels like a surprise.
+        </p>
+      </div>
+      <div>
+        <svg viewBox="0 0 300 200" style="width:100%; background:var(--paper); border-radius:12px; border:1px solid var(--line);">
+          <line x1="0" y1="40" x2="300" y2="40" stroke="var(--line)" stroke-width="1.5"/>
+          <line x1="0" y1="100" x2="300" y2="100" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <line x1="0" y1="160" x2="300" y2="160" stroke="var(--line)" stroke-width="1.5"/>
+          <path d="M 10,68 Q 150,64 290,68" fill="none" stroke="var(--walnut-light)" stroke-width="1.2" opacity="0.55"/>
+          <path d="M 10,132 Q 150,136 290,132" fill="none" stroke="var(--walnut-light)" stroke-width="1.2" opacity="0.55"/>
+          <g id="airfoilGroup" transform="translate(150,100)">
+            <path d="M -80,6 Q -20,-16 70,0 Q -20,10 -80,6 Z" fill="var(--ink)"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="chapter" id="ch4"><div class="chapter-hex-float" style="top:8%; right:6%; width:55px; height:55px; animation-duration:16s;" aria-hidden="true"><svg viewBox="0 0 100 100"><polygon points="50,6 91,28 91,72 50,94 9,72 9,28" fill="none" stroke-width="4"/></svg></div><div class="chapter-inner">
+    <span class="eyebrow">04</span>
+    <h2>Human Factors in Deep Space</h2>
+    <p>Biology already complains a lot in low orbit. Head toward the stars and it complains a lot louder.</p>
+
+    <h3>Isolation &amp; crew dynamics</h3>
+    <p>Small crews, confined spaces, for years instead of weeks — mood and cooperation measurably drop over time under those conditions. Habitat layouts and crew-selection processes aren't just logistics; they're engineering responses to a psychology problem.</p>
+
+    <h3>Circadian disruption</h3>
+    <p>Without a real day/night cycle, sleep and decision-making quality both degrade. That's why spacecraft lighting is often engineered on purpose to fake a 24-hour rhythm — not for comfort, but because a crew's <span class="term">circadian rhythm<span class="def"> — your body's internal ~24-hour clock, which controls sleep, alertness, and mood</span></span> has no idea what to do without one.</p>
+
+    <button class="field-marker" onclick="toggleNote(this)">
+      <svg viewBox="0 0 100 40"><rect x="4" y="12" width="70" height="16" rx="4"/><polygon points="74,12 92,20 74,28" fill="#5e3f28"/></svg>
+      field note
+    </button>
+    <div class="field-note"><div class="field-note-inner">
+      <span class="fn-label">fun fact</span>
+      Astronauts on the International Space Station see a sunrise roughly every 90 minutes — about 16 a day. Your body's clock was not built for that math.
+    </div></div>
+
+    <h3>Training for failure before it happens</h3>
+    <p>Space agencies deliberately study human endurance before anyone leaves Earth. Crews spend weeks in isolated "analog" habitats — deserts, undersea labs, Antarctic stations — specifically to see how minds hold up under confinement before the stakes become real. Emergency drills are rehearsed until they're closer to muscle memory than conscious thought, for the same reason pilots train for stalls: a crisis is a terrible time to be learning something for the first time.</p>
+
+    <h3>Radiation and the mind</h3>
+    <p>Deep-space radiation is studied heavily for its physical health risks, but researchers are also still actively studying whether long-term exposure affects mood, focus, or decision-making. It's an open area of research rather than a settled fact — but it's exactly the kind of question that shows biology isn't just along for the ride on a long mission. So yeah, it's an engineering problem too.<button class="egg-dot" onclick="foundEgg(this)" data-egg-id="hidden2" aria-label="hidden hexagon"><svg viewBox="0 0 100 100"><polygon points="50,10 85,30 85,70 50,90 15,70 15,30" fill="none" stroke="currentColor" stroke-width="8"/><circle cx="50" cy="50" r="12" fill="currentColor"/></svg></button></p>
+
+    <h3>Signal delay &amp; the case for autonomy</h3>
+    <p>Imagine texting someone and waiting for a reply. Near Earth, that reply might take a few seconds. Get far enough out, and it takes minutes, then hours, then years — even light has a speed limit, and your read receipts would take a lifetime. Past a certain distance, waiting for an answer from Earth just isn't survivable, so the spacecraft — or the crew — has to be trusted with real <span class="term">autonomy<span class="def"> — a system's ability to make its own decisions without waiting for outside approval</span></span>.</p>
+
+    <div class="duo">
+      <div>
+        <div class="field">
+          <label>Distance from Earth: <span id="distVal" class="mono">0.05</span> AU</label>
+          <input type="range" id="distSlider" min="0" max="100" value="7">
+        </div>
+        <div class="readout">
+          <div class="lbl">One-way delay</div>
+          <div class="val mono" id="delayOneWay">—</div>
+        </div>
+        <div class="readout wood-readout" style="margin-top:12px;">
+          <div class="lbl">Round-trip (ask &amp; wait for reply)</div>
+          <div class="val mono" id="delayRoundTrip">—</div>
+        </div>
+      </div>
+      <div>
+        <div class="wood" style="height:100%;"><div class="wood-inner" style="height:100%; display:flex; align-items:center;">
+          <div class="screw tl"></div><div class="screw tr"></div><div class="screw bl"></div><div class="screw br"></div>
+          <p style="font-size:13.5px; color:var(--ink-soft); margin:0;" id="delayImplication">Near Earth, mission control can weigh in almost live. Slide outward and watch how fast that stops being an option.</p>
+        </div></div>
+      </div>
+    </div>
+    <p>This exact problem — needing to act without a human standing by — is a big reason so much current research goes into onboard automation and autonomous decision-making systems. It's less about replacing human judgment and more about handling the gap when a human simply can't be reached in time.</p>
+  </div></section>
+
+  <section class="chapter" id="ch5"><div class="chapter-hex-float" style="top:6%; left:6%; width:60px; height:60px; animation-duration:12s;" aria-hidden="true"><svg viewBox="0 0 100 100"><polygon points="50,6 91,28 91,72 50,94 9,72 9,28" fill="none" stroke-width="4"/></svg></div><div class="chapter-inner">
+    <span class="eyebrow">05</span>
+    <h2>Try It Yourself</h2>
+    <p>Reading about rockets is fine. Building a fake one and watching the numbers argue with physics is better — and it's genuinely close to how real engineers work. Long before anyone welds a single piece of metal, teams run the exact same numbers through simulations hundreds or thousands of times, tweaking one variable at a time. Every slider below is that process, shrunk down. No welding, no explosions, no paperwork. Just you and a bunch of sliders making bad decisions.</p>
+
+    <h3>Rocket builder challenge</h3>
+    <p class="challenge-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>Challenge: reach at least 9,400 m/s of Δv — enough for low Earth orbit</p>
+    <p>Your capsule weighs a fixed 1,000 kg empty. Add fuel, pick an engine's exhaust speed, and see if you can hit the <span class="term">&Delta;v<span class="def"> — "delta-v," the total velocity change a rocket can achieve; think of it as a fuel budget measured in speed instead of gallons</span></span> needed to reach low Earth orbit. Max out the fuel and still don't make orbit? Congrats, you've learned the rocket equation the hard way.</p>
+    <div class="duo">
+      <div>
+        <div class="field">
+          <label>Fuel mass: <span id="fuelVal" class="mono">8000</span> kg</label>
+          <input type="range" id="fuelSlider" min="500" max="20000" step="100" value="8000">
+        </div>
+        <div class="field">
+          <label>Engine exhaust velocity: <span id="veVal" class="mono">3200</span> m/s</label>
+          <input type="range" id="veSlider" min="2000" max="4500" step="50" value="3200">
+        </div>
+      </div>
+      <div>
+        <div class="readout" id="rocketReadout">
+          <div class="lbl">&Delta;v achieved (target: 9,400 m/s)</div>
+          <div class="val mono" id="rocketDvOut">—</div>
+          <svg id="rocketIcon" viewBox="0 0 24 24" style="width:26px; height:26px; margin-top:8px;">
+            <path d="M12 2 C15 6 15.5 12 15.5 15 L8.5 15 C8.5 12 9 6 12 2 Z" fill="var(--on-dark)"/>
+            <path d="M8.5 14 L5 19 L8.5 17.5 Z" fill="var(--walnut-light)"/>
+            <path d="M15.5 14 L19 19 L15.5 17.5 Z" fill="var(--walnut-light)"/>
+            <circle cx="12" cy="9" r="1.6" fill="var(--walnut-deep)"/>
+            <path d="M9.5 15 L12 21 L14.5 15 Z" fill="var(--walnut-light)"/>
+          </svg>
+        </div>
+        <p class="verdict-row" id="rocketVerdict"></p>
+      </div>
+    </div>
+
+    <h3>Orbit shape explorer</h3>
+    <p class="challenge-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>Challenge: dial in a stable circular orbit at whatever altitude you pick</p>
+    <p>An orbit is really just a very fancy, very expensive way of falling — and missing the ground on purpose, over and over. Speed relative to altitude decides whether that fall is a perfect circle or a stretched-out ellipse. Mission planners actually choose this on purpose: a circular orbit is great for a satellite that needs to stay at one steady altitude, while a stretched elliptical orbit can let a spacecraft linger far from Earth for a long, slow observation before swinging back in fast. Get the speed ratio close enough to 1.00 and you'll lock in a clean circle.</p>
+    <div class="duo">
+      <div>
+        <div class="field">
+          <label>Altitude: <span id="altVal" class="mono">400</span> km</label>
+          <input type="range" id="altSlider" min="200" max="2000" value="400">
+        </div>
+        <div class="field">
+          <label>Speed vs. circular orbit: <span id="velVal" class="mono">1.18</span>x</label>
+          <input type="range" id="velSlider" min="70" max="140" value="118">
+        </div>
+        <div class="readout" id="orbitReadout">
+          <div class="lbl">Orbit shape</div>
+          <div class="val mono" id="orbitShapeOut" style="font-size:17px;">—</div>
+        </div>
+        <p class="verdict-row" id="orbitVerdict"></p>
+      </div>
+      <div>
+        <svg viewBox="0 0 300 260" style="width:100%; background:#161616; border-radius:12px;">
+          <circle cx="150" cy="130" r="24" fill="#3a3a3a" stroke="#9a9a9a" stroke-width="1"/>
+          <ellipse id="orbitPath" cx="150" cy="130" rx="90" ry="90" fill="none" stroke="#b8b8b8" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <circle id="orbitDot" cx="240" cy="130" r="4" fill="#ffffff"/>
+        </svg>
+      </div>
+    </div>
+    <div id="challengeRewardWrap" class="challenge-reward-wrap" style="text-align:center; margin-top:24px;">
+      <button class="egg-dot challenge-reward-hex" id="challengeRewardHex" onclick="foundEgg(this)" data-egg-id="challenge" aria-label="reward hexagon" style="width:34px; height:34px; opacity:1; color:var(--walnut);"><svg viewBox="0 0 100 100"><polygon points="50,10 85,30 85,70 50,90 15,70 15,30" fill="none" stroke="currentColor" stroke-width="8"/><circle cx="50" cy="50" r="12" fill="currentColor"/></svg></button>
+    </div>
+
+  </div></section>
+
+  <section class="chapter" id="ch6"><div class="chapter-inner">
+    <span class="eyebrow">06</span>
+    <h2>Is This For You?</h2>
+    <p>Not a recruitment pitch. Not a personality test with a score at the end. Just a mirror — check off whatever's true right now, and don't worry about the rest. Nobody has all of these as a kid, a teen, or honestly even as a working adult engineer.</p>
+    <ul class="check-list">
+      <li><input type="checkbox" id="c1" class="check-native" onchange="onCheck(this)"><label for="c1" class="check-label"><span class="custom-box"><svg class="check-svg" viewBox="0 0 20 20"><path d="M4 10 L8 14 L16 5"/></svg></span><span>You like taking things apart — physically, or just in your head — to see how they work.</span></label></li>
+      <li><input type="checkbox" id="c2" class="check-native" onchange="onCheck(this)"><label for="c2" class="check-label"><span class="custom-box"><svg class="check-svg" viewBox="0 0 20 20"><path d="M4 10 L8 14 L16 5"/></svg></span><span>You're okay being wrong a lot before being right. Build, test, fail, adjust, repeat — that's the actual job.</span></label></li>
+      <li><input type="checkbox" id="c3" class="check-native" onchange="onCheck(this)"><label for="c3" class="check-label"><span class="custom-box"><svg class="check-svg" viewBox="0 0 20 20"><path d="M4 10 L8 14 L16 5"/></svg></span><span>You can be patient with slow, unglamorous progress, even hours of it for a tiny bit of payoff.</span></label></li>
+      <li><input type="checkbox" id="c4" class="check-native" onchange="onCheck(this)"><label for="c4" class="check-label"><span class="custom-box"><svg class="check-svg" viewBox="0 0 20 20"><path d="M4 10 L8 14 L16 5"/></svg></span><span>You like numbers and patterns, or you like building things with your hands — most engineers lean on at least one.</span></label></li>
+      <li><input type="checkbox" id="c5" class="check-native" onchange="onCheck(this)"><label for="c5" class="check-label"><span class="custom-box"><svg class="check-svg" viewBox="0 0 20 20"><path d="M4 10 L8 14 L16 5"/></svg></span><span>You can work on a team without needing to be the one who's right.</span></label></li>
+      <li><input type="checkbox" id="c6" class="check-native" onchange="onCheck(this)"><label for="c6" class="check-label"><span class="custom-box"><svg class="check-svg" viewBox="0 0 20 20"><path d="M4 10 L8 14 L16 5"/></svg></span><span>You keep asking "why," even after you already got the "what."</span></label></li>
+      <li><input type="checkbox" id="c7" class="check-native" onchange="onCheck(this)"><label for="c7" class="check-label"><span class="custom-box"><svg class="check-svg" viewBox="0 0 20 20"><path d="M4 10 L8 14 L16 5"/></svg></span><span>You're curious what happens when you push something past its limits, not just how it behaves normally.</span></label></li>
+    </ul>
+    <p>If none of that fits yet, that's completely fine too — curiosity is allowed to just be curiosity for a while. And if chapter two convinced you that machines fail because humans do, and chapter four convinced you biology needs designing-around too, you've already got the mindset this whole field runs on: assuming things — including yourself — will sometimes get it wrong, and building anyway.</p>
+  </div></section>
+
+  <footer class="signature-footer">
+    <button class="sig-hex-btn" id="sigHexBtn" aria-label="hexagon">
+      <svg class="sig-hex" viewBox="0 0 100 100">
+        <polygon points="50,6 91,28 91,72 50,94 9,72 9,28" fill="none" stroke="var(--ink)" stroke-width="4"/>
+        <circle cx="50" cy="50" r="11" fill="var(--ink)"/>
+      </svg>
+    </button>
+    <p class="thank-you-line">Thanks for reading all the way to the end. It took a while to build, and I'm glad you stuck with it.</p>
+    <div class="sig-name">Nosntyep</div>
+    <p class="final-statement">You rely on this world just as much as the world relies on you.<span class="final-word">Onward.</span></p>
+    <div class="sig-easter" id="sigEaster">費福福 ~</div>
+  </footer>
+</section>
+
+<script>
+(function(){
+  function safe(fn){ try { fn(); } catch(e) { } }
+  function escapeHtml(s){ var d=document.createElement('div'); d.textContent=s; return d.innerHTML; }
+
+  window.addEventListener('error', function(e){
+    try {
+      var t = document.createElement('div');
+      t.className = 'toast show';
+      t.style.background = '#b02020';
+      t.textContent = 'Bug: ' + e.message;
+      document.body.appendChild(t);
+      setTimeout(function(){ t.remove(); }, 6000);
+    } catch(err){}
+  });
+
+  var ICON_HEX = '<svg viewBox="0 0 100 100"><polygon points="50,10 85,30 85,70 50,90 15,70 15,30" fill="none" stroke="currentColor" stroke-width="10"/></svg>';
+  var ICON_LOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11 V7 a4 4 0 0 1 8 0 v4"/></svg>';
+  var ICON_ROCKET_SMALL = '<svg viewBox="0 0 24 24"><path d="M12 2 C15 6 15.5 12 15.5 15 L8.5 15 C8.5 12 9 6 12 2 Z" fill="currentColor"/></svg>';
+  var ICON_DASH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12 H19" stroke-linecap="round"/></svg>';
+  var ICON_SAT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="9" stroke-dasharray="3 3"/></svg>';
+  var ICON_ELLIPSE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="12" rx="9" ry="5"/></svg>';
+
+  var audioCtx = null;
+  function ensureCtx(){ if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx.state === 'suspended') audioCtx.resume(); return audioCtx; }
+  var lastSoundAt = 0;
+  function playTone(freq, dur, type, vol){
+    lastSoundAt = performance.now();
+    try {
+      var ctx = ensureCtx();
+      var osc = ctx.createOscillator(); var gain = ctx.createGain();
+      osc.type = type || 'sine'; osc.frequency.value = freq; gain.gain.value = vol || 0.05;
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(); gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + dur); osc.stop(ctx.currentTime + dur);
+    } catch(e){}
+  }
+  function playClick(){ playTone(520, 0.08, 'sine', 0.04); }
+  function playTick(){ playTone(420, 0.035, 'sine', 0.018); }
+  function playChime(){ playTone(660, 0.18, 'sine', 0.05); setTimeout(function(){ playTone(880, 0.22, 'sine', 0.05); }, 90); }
+  function playSparkle(){ playTone(700,0.08,'sine',0.045); setTimeout(function(){playTone(1000,0.09,'sine',0.045);},70); setTimeout(function(){playTone(1300,0.1,'sine',0.04);},140); }
+  function playAppear(){ playTone(500,0.1,'triangle',0.04); setTimeout(function(){playTone(750,0.14,'triangle',0.045);},90); }
+  function playFeiFufuChime(){ playTone(523,0.15,'sine',0.05); setTimeout(function(){playTone(659,0.15,'sine',0.05);},110); setTimeout(function(){playTone(784,0.15,'sine',0.05);},220); setTimeout(function(){playTone(1046,0.28,'sine',0.06);},330); }
+  // every button and link makes a soft tick; if its own handler already played a sound, this one stays quiet so nothing doubles
+  document.addEventListener('click', function(e){
+    var el = e.target && e.target.closest ? e.target.closest('button, [role="button"], a[href]') : null;
+    if (!el || el.disabled) return;
+    setTimeout(function(){
+      if (performance.now() - lastSoundAt > 150) playClick();
+    }, 0);
+  });
+  function playLaunch(){ playTone(300,0.12,'triangle',0.06); setTimeout(function(){playTone(450,0.12,'triangle',0.06);},100); setTimeout(function(){playTone(650,0.2,'triangle',0.07);},200); }
+  function playBuzz(){ playTone(120, 0.25, 'sawtooth', 0.04); }
+  function playPop(){ playTone(900, 0.1, 'sine', 0.05); }
+  function playSwoop(up){
+    try {
+      var ctx = ensureCtx();
+      var osc = ctx.createOscillator(); var gain = ctx.createGain();
+      osc.type = 'sine'; var t = ctx.currentTime;
+      if (up) { osc.frequency.setValueAtTime(300, t); osc.frequency.exponentialRampToValueAtTime(720, t + 0.18); }
+      else { osc.frequency.setValueAtTime(720, t); osc.frequency.exponentialRampToValueAtTime(280, t + 0.18); }
+      gain.gain.value = 0.045; osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(); gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.2); osc.stop(t + 0.22);
+    } catch(e){}
+  }
+
+  function showToast(msg, icon){
+    var t=document.createElement('div');
+    t.className='toast';
+    t.innerHTML = (icon||'') + '<span>' + escapeHtml(msg) + '</span>';
+    document.body.appendChild(t);
+    requestAnimationFrame(function(){ t.classList.add('show'); });
+    setTimeout(function(){ t.classList.remove('show'); setTimeout(function(){ t.remove(); }, 400); }, 2600);
+  }
+
+  var animState = {};
+  function animateNumber(el, key, to, decimals, suffix, duration){
+    var from = animState[key] !== undefined ? animState[key] : to;
+    animState[key] = to;
+    var start = null;
+    function step(ts){
+      if (!start) start = ts;
+      var p = Math.min(1, (ts - start) / duration);
+      var eased = 1 - Math.pow(1 - p, 3);
+      var val = from + (to - from) * eased;
+      el.textContent = val.toFixed(decimals) + (suffix || '');
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  function attachSliderSound(el){
+    var last = 0;
+    el.addEventListener('input', function(){
+      var now = Date.now();
+      if (now - last > 90) { playTick(); last = now; }
+    });
+  }
+
+  window.onCheck = function(){ playPop(); };
+
+  safe(function(){
+    var markerWrap = document.getElementById('markerWrap');
+    var markerSvg = document.getElementById('markerSvg');
+    var cover = document.getElementById('cover');
+    var article = document.getElementById('article');
+    var started = false;
+    function startTransition(){
+      if (started) return;
+      started = true;
+      markerWrap.classList.add('launched');
+      if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+      // the marker turns a full circle in place on every screen; a copy does the turn so the resting marker is removed in the same frame
+      var r = markerWrap.getBoundingClientRect();
+      var rollGhost = document.createElement('div');
+      rollGhost.style.cssText = 'position:fixed;left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px;pointer-events:none;z-index:650;overflow:visible;';
+      var copy = markerSvg.cloneNode(true);
+      copy.removeAttribute('id');
+      copy.classList.add('spin360');
+      rollGhost.appendChild(copy);
+      document.body.appendChild(rollGhost);
+      markerWrap.style.visibility = 'hidden';
+      playSwoop(true);
+      setTimeout(function(){ rollGhost.remove(); }, 1000);
+      setTimeout(function(){
+        cover.classList.add('fade-out');
+        article.classList.add('revealed');
+        article.setAttribute('aria-hidden','false');
+        setTimeout(function(){
+          cover.style.display = 'none';
+          cover.setAttribute('aria-hidden','true');
+          document.body.classList.remove('locked');
+          safe(initRevealObserver);
+          safe(onScroll);
+        }, 780);
+      }, 550);
+    }
+    markerWrap.addEventListener('click', startTransition);
+    markerWrap.addEventListener('touchend', function(e){ e.preventDefault(); startTransition(); }, {passive:false});
+    markerWrap.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); startTransition(); } });
+  });
+
+  safe(function(){
+    document.querySelectorAll('.term').forEach(function(t){
+      t.addEventListener('click', function(){ t.classList.toggle('open'); playClick(); });
+    });
+  });
+
+  window.toggleNote = function(btn){
+    var note = btn.nextElementSibling;
+    note.classList.toggle('open');
+    btn.classList.remove('bounced'); void btn.offsetWidth; btn.classList.add('bounced');
+    playClick();
+  };
+
+  var eggCount = 0;
+  var TOTAL_EGGS = 3;
+  var eggFlags = { hidden:false, hidden2:false, challenge:false };
+  var challengeState = { rocket:false, orbit:false };
+  function awardEgg(key, msg){
+    if (eggFlags[key]) return;
+    eggFlags[key] = true;
+    eggCount++;
+    playSparkle();
+    if (msg) showToast(msg, ICON_HEX);
+    else if (eggCount >= TOTAL_EGGS) showToast('All hexagons found! Something new might be waiting near the very end...', ICON_HEX);
+    else showToast('Hexagon found (' + eggCount + '/' + TOTAL_EGGS + ')', ICON_HEX);
+  }
+  window.foundEgg = function(el){
+    if (el.classList.contains('found')) return;
+    el.classList.add('found');
+    var id = el.getAttribute('data-egg-id') || ('anon' + Math.random());
+    awardEgg(id);
+  };
+  function markChallengeDone(which){
+    if (challengeState[which]) return;
+    challengeState[which] = true;
+    if (challengeState.rocket && challengeState.orbit) {
+      var wrap = document.getElementById('challengeRewardWrap');
+      if (wrap) {
+        wrap.classList.add('reveal');
+        playAppear();
+        showToast('A hexagon has appeared nearby...', ICON_HEX);
+      }
+    }
+  }
+
+  safe(function(){
+    var sigHexBtn = document.getElementById('sigHexBtn');
+    var sigEaster = document.getElementById('sigEaster');
+    sigHexBtn.addEventListener('click', function(){
+      if (eggCount >= TOTAL_EGGS) { sigEaster.classList.add('show'); playFeiFufuChime(); }
+      else { playClick(); showToast('find the 3 hidden hexagons first', ICON_LOCK); }
+    });
+  });
+
+  safe(function(){
+    var fabBtn = document.getElementById('fabBtn');
+    var fabPanel = document.getElementById('fabPanel');
+    fabBtn.addEventListener('click', function(){ fabPanel.classList.toggle('open'); playClick(); });
+    fabPanel.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click', function(){
+        a.classList.remove('clicked'); void a.offsetWidth; a.classList.add('clicked');
+        playClick();
+        setTimeout(function(){ fabPanel.classList.remove('open'); }, 300);
+      });
+    });
+  });
+
+  var scrollFill, scrollPlane, scrollTrack, chapters, navLinks;
+  var currentActiveChapterId = 'ch1';
+  var chapterTitles = { ch1:'What Even Is Engineering?', ch2:'Where Psychology Meets Engineering', ch3:'Flight Mechanics', ch4:'Human Factors in Deep Space', ch5:'Try It Yourself', ch6:'Is This For You?', final:'Final Regards' };
+  var footerEl;
+
+  function updateScrollPlane(){
+    var scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+    pct = Math.max(0, Math.min(100, pct));
+    scrollFill.style.width = pct + '%';
+    scrollPlane.style.left = pct + '%';
+  }
+  function updateActiveChapterNav(){
+    var triggerLine = window.innerHeight * 0.4;
+    var activeId = null; var minDist = Infinity;
+    chapters.forEach(function(c){
+      var rect = c.getBoundingClientRect();
+      if (rect.top <= triggerLine && rect.bottom > triggerLine) activeId = c.id;
+      var dist = Math.abs(rect.top - triggerLine);
+      if (dist < minDist) { minDist = dist; if (!activeId) activeId = c.id; }
+    });
+    if (footerEl) {
+      var frect = footerEl.getBoundingClientRect();
+      if (frect.top <= triggerLine) activeId = 'final';
+    }
+    var newId = activeId || currentActiveChapterId;
+    if (newId !== currentActiveChapterId) {
+      currentActiveChapterId = newId;
+      playChime();
+      navLinks.forEach(function(a){
+        a.classList.toggle('active', a.getAttribute('href') === '#' + currentActiveChapterId);
+      });
+      var annotateLabel = document.getElementById('annotateChapterLabel');
+      if (annotateLabel) annotateLabel.textContent = 'Chapter: ' + (chapterTitles[currentActiveChapterId] || '—');
+    }
+  }
+  function onScroll(){ safe(updateScrollPlane); safe(updateActiveChapterNav); }
+
+  safe(function(){
+    scrollFill = document.getElementById('scrollFill');
+    scrollPlane = document.getElementById('scrollPlane');
+    scrollTrack = document.getElementById('scrollTrack');
+    chapters = document.querySelectorAll('.chapter');
+    footerEl = document.querySelector('.signature-footer');
+    navLinks = document.querySelectorAll('.margin-nav a, .chapter-fab-panel a');
+    window.addEventListener('scroll', onScroll);
+    window.addEventListener('resize', onScroll);
+
+    var dragging = false;
+    function scrubTo(clientX){
+      var rect = scrollTrack.getBoundingClientRect();
+      var pct = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+      var scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      window.scrollTo(0, scrollable * pct);
+    }
+    scrollTrack.addEventListener('mousedown', function(e){ dragging = true; scrubTo(e.clientX); playSwoop(true); });
+    window.addEventListener('mousemove', function(e){ if (dragging) scrubTo(e.clientX); });
+    window.addEventListener('mouseup', function(){ if (dragging) { dragging = false; playSwoop(false); } });
+    scrollTrack.addEventListener('touchstart', function(e){ dragging = true; scrubTo(e.touches[0].clientX); playSwoop(true); }, {passive:true});
+    window.addEventListener('touchmove', function(e){ if (dragging) scrubTo(e.touches[0].clientX); }, {passive:true});
+    window.addEventListener('touchend', function(){ if (dragging) { dragging = false; playSwoop(false); } });
+
+    navLinks.forEach(function(a){
+      if (a.closest('.margin-nav')) {
+        a.addEventListener('click', function(){
+          a.classList.remove('clicked'); void a.offsetWidth; a.classList.add('clicked');
+          playClick();
+        });
+      }
+    });
+  });
+
+  function initRevealObserver(){
+    if (!('IntersectionObserver' in window)) { chapters.forEach(function(c){ c.classList.add('visible'); }); return; }
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    chapters.forEach(function(c){ obs.observe(c); });
+  }
+
+  var chapterNotes = [];
+  var highlightAnnotations = [];
+  var fieldNoteUserNotes = {};
+
+  window.FIELD_NOTES = [
+    { title:'The 90% Problem', detail:"On most rockets, roughly 90% of the vehicle's total weight at liftoff is fuel it's about to burn. That means the actual usable spacecraft is often a small fraction of the whole thing. It's why engineers obsess over shaving off even small amounts of extra weight anywhere else: every gram not spent on fuel is a gram that has to justify itself." },
+    { title:'Memory Under Pressure', detail:"Checklists became standard in aviation after investigators realized that even highly trained, experienced pilots could forget a single step under stress. The insight didn't stay in aviation, either — hospitals eventually borrowed the same idea for surgery, after research showed simple pre-operation checklists measurably reduced errors." },
+    { title:"The Devil's Advocate Seat", detail:"After studying how groupthink quietly let real problems go unspoken in high-stakes teams, many aerospace organizations started deliberately assigning someone in review meetings the job of arguing against the current plan, on purpose, every time. It gives dissent an official seat at the table instead of relying on someone bravely volunteering to be the outlier." },
+    { title:'Pushing Against Nothing', detail:"A common myth is that rockets work by pushing against the air behind them, like an oar pushing against water. If that were true, rockets would work worse in space, where there's essentially no air. In reality, a rocket pushes against its own exhaust gas, and by Newton's third law, that exhaust pushes back on the rocket. No air required." },
+    { title:'16 Sunrises a Day', detail:"Astronauts aboard the International Space Station orbit Earth roughly every 90 minutes, which means about 16 sunrises and sunsets every 24 hours. Spacecraft use carefully scheduled lighting and strict daily routines to fake a steady 24-hour day for the crew's body clock." }
+  ];
+
+  function renderFieldNotesList(){
+    var list = document.getElementById('fieldNotesList');
+    list.innerHTML = window.FIELD_NOTES.map(function(f, i){
+      return '<div class="nb-card">' +
+        '<span class="nb-card-tag">Field note ' + (i+1) + ' of ' + window.FIELD_NOTES.length + ' — ' + escapeHtml(f.title) + '</span>' +
+        '<p class="nb-card-text">' + escapeHtml(f.detail) + '</p>' +
+        '<textarea class="nb-textarea fn-note-ta" data-idx="' + i + '" placeholder="Your thoughts on this one...">' + escapeHtml(fieldNoteUserNotes[i] || '') + '</textarea>' +
+        '<div class="nb-row"><button class="nb-btn fn-note-save" data-idx="' + i + '">Save note</button></div>' +
+      '</div>';
+    }).join('');
+    list.querySelectorAll('.fn-note-save').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var idx = parseInt(btn.getAttribute('data-idx'), 10);
+        var ta = list.querySelector('.fn-note-ta[data-idx="' + idx + '"]');
+        fieldNoteUserNotes[idx] = ta.value;
+        playChime();
+        showToast('Note saved');
+      });
+    });
+  }
+
+  safe(function(){
+    var notebookBtn = document.getElementById('notebookBtn');
+    var notebookPanel = document.getElementById('notebookPanel');
+    var views = { menu: document.getElementById('viewMenu'), chapternote: document.getElementById('viewChapterNote'), mynotes: document.getElementById('viewMynotes'), fieldnotes: document.getElementById('viewFieldnotes') };
+    function showView(name){ Object.keys(views).forEach(function(k){ views[k].hidden = (k !== name); }); }
+
+    function toggleNotebook(){
+      var opening = !notebookPanel.classList.contains('open');
+      notebookPanel.classList.toggle('open');
+      notebookBtn.classList.remove('pressed'); void notebookBtn.offsetWidth; notebookBtn.classList.add('pressed');
+      playSwoop(opening);
+    }
+    notebookBtn.addEventListener('click', toggleNotebook);
+    notebookBtn.addEventListener('touchend', function(e){ e.preventDefault(); toggleNotebook(); }, {passive:false});
+
+    document.querySelectorAll('.nb-item').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var go = btn.getAttribute('data-go');
+        playClick();
+        if (go === 'chapternote') {
+          document.getElementById('annotateChapterLabel').textContent = 'Chapter: ' + (chapterTitles[currentActiveChapterId] || '—');
+          showView('chapternote');
+        } else if (go === 'mynotes') {
+          notebookPanel.classList.remove('open');
+          openNotepad();
+        } else if (go === 'fieldnotes') {
+          renderFieldNotesList();
+          showView('fieldnotes');
+        }
+      });
+    });
+    document.getElementById('annotateBack').addEventListener('click', function(){ showView('menu'); playClick(); });
+    document.getElementById('mynotesBack').addEventListener('click', function(){ showView('menu'); playClick(); });
+    document.getElementById('fieldnotesBack').addEventListener('click', function(){ showView('menu'); playClick(); });
+
+    document.getElementById('annotateSave').addEventListener('click', function(){
+      var ta = document.getElementById('annotateText');
+      if (ta.value.trim().length === 0) return;
+      chapterNotes.push({ chapter: chapterTitles[currentActiveChapterId] || 'General', text: ta.value.trim() });
+      ta.value = '';
+      playChime();
+      showToast('Saved to your chapter notes');
+      renderNotepadSavedList();
+      showView('menu');
+    });
+  });
+
+  var floatingNotepad, notepadTextarea;
+  safe(function(){
+    floatingNotepad = document.getElementById('floatingNotepad');
+    notepadTextarea = document.getElementById('notepadTextarea');
+    var header = document.getElementById('notepadHeader');
+    document.getElementById('notepadClose').addEventListener('click', function(){ floatingNotepad.classList.remove('show'); playSwoop(false); });
+
+    var dragging = false, offX = 0, offY = 0;
+    function start(x,y){ dragging = true; var r = floatingNotepad.getBoundingClientRect(); offX = x - r.left; offY = y - r.top; }
+    function move(x,y){ if (!dragging) return; floatingNotepad.style.left = (x - offX) + 'px'; floatingNotepad.style.top = (y - offY) + 'px'; }
+    function end(){ dragging = false; }
+    header.addEventListener('mousedown', function(e){ start(e.clientX, e.clientY); });
+    window.addEventListener('mousemove', function(e){ move(e.clientX, e.clientY); });
+    window.addEventListener('mouseup', end);
+    header.addEventListener('touchstart', function(e){ var t=e.touches[0]; start(t.clientX, t.clientY); }, {passive:true});
+    window.addEventListener('touchmove', function(e){ var t=e.touches[0]; move(t.clientX, t.clientY); }, {passive:true});
+    window.addEventListener('touchend', end);
+  });
+  function renderNotepadSavedList(){
+    var list = document.getElementById('notepadSavedList');
+    if (!list) return;
+    var all = chapterNotes.concat(highlightAnnotations.map(function(h){ return { chapter: h.chapter, text: '"' + h.quote + '" — ' + h.note }; }));
+    if (all.length === 0) { list.innerHTML = '<p class="nb-empty">Nothing yet — try Chapter note, or select text in the article.</p>'; return; }
+    list.innerHTML = all.map(function(n){ return '<div class="nb-card"><span class="nb-card-tag">' + escapeHtml(n.chapter) + '</span><p class="nb-card-text"></p></div>'; }).join('');
+    var cards = list.querySelectorAll('.nb-card-text');
+    all.forEach(function(n,i){ cards[i].textContent = n.text; });
+  }
+  function openNotepad(){
+    floatingNotepad.classList.add('show');
+    renderNotepadSavedList();
+    playSwoop(true);
+  }
+
+  safe(function(){
+    var selectBtn = document.getElementById('selectAnnotateBtn');
+    var promptEl = document.getElementById('highlightPrompt');
+    var promptText = document.getElementById('highlightPromptText');
+    var pendingRange = null, pendingChapterId = null;
+    var highlightCounter = 0;
+
+    function handleSelection(){
+      setTimeout(function(){
+        var sel = window.getSelection();
+        if (!sel || sel.isCollapsed || sel.toString().trim().length === 0) { selectBtn.style.display='none'; return; }
+        var range = sel.getRangeAt(0);
+        var container = range.commonAncestorContainer;
+        var el = container.nodeType === 3 ? container.parentElement : container;
+        var chapterEl = el && el.closest ? el.closest('.chapter') : null;
+        if (!chapterEl) { selectBtn.style.display='none'; return; }
+        var rect = range.getBoundingClientRect();
+        selectBtn.style.left = (rect.left + rect.width/2 + window.scrollX) + 'px';
+        selectBtn.style.top = (rect.top + window.scrollY - 10) + 'px';
+        selectBtn.style.display = 'block';
+        pendingRange = range.cloneRange();
+        pendingChapterId = chapterEl.id;
+      }, 10);
+    }
+    document.addEventListener('mouseup', handleSelection);
+    document.addEventListener('touchend', handleSelection);
+
+    selectBtn.addEventListener('mousedown', function(e){ e.preventDefault(); });
+    selectBtn.addEventListener('click', function(){
+      var rect = selectBtn.getBoundingClientRect();
+      promptEl.style.left = rect.left + 'px';
+      promptEl.style.top = (rect.top + window.scrollY - 8) + 'px';
+      promptEl.style.display = 'block';
+      promptText.value = '';
+      promptText.focus();
+      selectBtn.style.display = 'none';
+      playClick();
+    });
+
+    document.getElementById('highlightPromptCancel').addEventListener('click', function(){ promptEl.style.display = 'none'; });
+    document.getElementById('highlightPromptSave').addEventListener('click', function(){
+      var noteText = promptText.value.trim();
+      if (!noteText) { promptEl.style.display='none'; return; }
+      promptEl.style.display = 'none';
+      var quoteText = pendingRange ? pendingRange.toString() : '';
+      var wrapped = false;
+      if (pendingRange) {
+        try {
+          var mark = document.createElement('mark');
+          mark.className = 'user-highlight';
+          pendingRange.surroundContents(mark);
+          var noteId = 'hl' + (++highlightCounter);
+          var noteSpan = document.createElement('span');
+          noteSpan.className = 'highlight-note';
+          noteSpan.id = 'note-' + noteId;
+          noteSpan.innerHTML = '<span class="hl-note-label">your note</span>' + escapeHtml(noteText);
+          if (mark.nextSibling) mark.parentNode.insertBefore(noteSpan, mark.nextSibling);
+          else mark.parentNode.appendChild(noteSpan);
+          mark.addEventListener('click', function(){ noteSpan.classList.toggle('open'); playClick(); });
+          wrapped = true;
+        } catch(e) { wrapped = false; }
+      }
+      highlightAnnotations.push({ chapter: chapterTitles[pendingChapterId] || 'General', quote: quoteText, note: noteText });
+      playChime();
+      if (wrapped) showToast('Highlighted & saved');
+      else showToast('Saved your note (quote saved in My Notepad)');
+      renderNotepadSavedList();
+    });
+  });
+
+  safe(function(){
+    var settingsHexBtn = document.getElementById('settingsHexBtn');
+    var settingsOverlay = document.getElementById('settingsOverlay');
+    function openSettings(){
+      settingsHexBtn.classList.remove('spin'); void settingsHexBtn.offsetWidth; settingsHexBtn.classList.add('spin');
+      playClick();
+      setTimeout(function(){
+        settingsOverlay.classList.add('open');
+        settingsOverlay.setAttribute('aria-hidden','false');
+        playSwoop(true);
+      }, 350);
+    }
+    settingsHexBtn.addEventListener('click', openSettings);
+    settingsHexBtn.addEventListener('touchend', function(e){ e.preventDefault(); openSettings(); }, {passive:false});
+    document.getElementById('settingsClose').addEventListener('click', function(){
+      settingsOverlay.classList.remove('open'); settingsOverlay.setAttribute('aria-hidden','true'); playSwoop(false);
+    });
+
+    var THEMES = {
+      natural: {
+        paper:'#1a1b1c', paperAlt:'#232425', ink:'#f2efe9', inkSoft:'rgba(242,239,233,0.72)', line:'rgba(242,239,233,0.14)',
+        steel:'#9a9a9a', steelLight:'#3a3a3a', charcoal:'#0d0d0d',
+        walnut:'#c99764', walnutLight:'#dbae7c', walnutDeep:'#a97a4a', brass:'#d4a86a',
+        woodBg: "repeating-linear-gradient(90deg, rgba(0,0,0,0.18) 0px, rgba(0,0,0,0.18) 1px, transparent 1px, transparent 3px), repeating-linear-gradient(90deg, rgba(219,174,124,0.30) 0px, rgba(219,174,124,0.14) 40px, rgba(169,122,74,0.30) 80px, rgba(219,174,124,0.18) 130px, rgba(169,122,74,0.26) 170px, rgba(219,174,124,0.30) 220px), linear-gradient(180deg, #dbae7c, #a97a4a)",
+        screwBg: 'radial-gradient(circle at 35% 35%, #d4a86a, #7a5535)',
+        pencilBody:'#a97a4a', pencilHi:'#dbae7c', pencilTip:'#a97a4a', pencilTipDark:'#7a5535', pencilCap:'#e8e4dc',
+        verdictGood:'#7cc9a0', verdictBad:'#dbae7c', winBg:'#2a4a3a'
+      },
+      bw: {
+        paper:'#ffffff', paperAlt:'#f0f0f0', ink:'#000000', inkSoft:'rgba(0,0,0,0.65)', line:'rgba(0,0,0,0.18)',
+        steel:'#8a8a8a', steelLight:'#dddddd', charcoal:'#141414',
+        walnut:'#1a1a1a', walnutLight:'#7a7a7a', walnutDeep:'#555555', brass:'#666666',
+        woodBg: '#0d0d0d',
+        screwBg: 'radial-gradient(circle at 35% 35%, #555, #000)',
+        pencilBody:'#dcdcdc', pencilHi:'#ffffff', pencilTip:'#1a1a1a', pencilTipDark:'#000000', pencilCap:'#1a1a1a',
+        verdictGood:'#000000', verdictBad:'#000000', winBg:'#444444'
+      }
+    };
+    function applyTheme(name){
+      var t = THEMES[name] || THEMES.natural;
+      var s = document.documentElement.style;
+      document.documentElement.style.backgroundColor = t.paper;
+      s.setProperty('--paper', t.paper); s.setProperty('--paper-alt', t.paperAlt);
+      s.setProperty('--ink', t.ink); s.setProperty('--ink-soft', t.inkSoft); s.setProperty('--line', t.line);
+      s.setProperty('--steel', t.steel); s.setProperty('--steel-light', t.steelLight); s.setProperty('--charcoal', t.charcoal);
+      s.setProperty('--walnut', t.walnut); s.setProperty('--walnut-light', t.walnutLight); s.setProperty('--walnut-deep', t.walnutDeep); s.setProperty('--brass', t.brass);
+      s.setProperty('--walnut-glow', name === 'bw' ? 'rgba(0,0,0,0.3)' : 'rgba(139,94,60,0.35)');
+      s.setProperty('--wood-bg', t.woodBg); s.setProperty('--screw-bg', t.screwBg);
+      s.setProperty('--pencil-body', t.pencilBody); s.setProperty('--pencil-hi', t.pencilHi); s.setProperty('--pencil-tip', t.pencilTip); s.setProperty('--pencil-tipdark', t.pencilTipDark); s.setProperty('--pencil-cap', t.pencilCap);
+      s.setProperty('--verdict-good', t.verdictGood); s.setProperty('--verdict-bad', t.verdictBad); s.setProperty('--win-bg', t.winBg);
+    }
+    var currentThemeName = 'natural';
+    document.querySelectorAll('.theme-option').forEach(function(opt){
+      opt.addEventListener('click', function(){
+        document.querySelectorAll('.theme-option').forEach(function(o){ o.classList.remove('active'); });
+        opt.classList.add('active');
+        var name = opt.getAttribute('data-theme');
+        playClick();
+        var oldColor = (THEMES[currentThemeName] || THEMES.natural).paper;
+        var flash = document.createElement('div');
+        flash.style.cssText = 'position:fixed;inset:0;z-index:2000;pointer-events:none;opacity:1;background-color:' + oldColor + ';';
+        document.body.appendChild(flash);
+        void flash.offsetHeight;
+        applyTheme(name);
+        currentThemeName = name;
+        document.body.classList.remove('theme-bw');
+        if (name === 'bw') document.body.classList.add('theme-bw');
+        void flash.offsetHeight;
+        flash.style.transition = 'opacity .5s ease';
+        requestAnimationFrame(function(){
+          flash.style.opacity = '0';
+        });
+        setTimeout(function(){ flash.remove(); }, 620);
+      });
+    });
+
+    var bunnyBtn = document.getElementById('bunnyBtn');
+    var bunnyBubble = document.getElementById('bunnyBubble');
+    bunnyBtn.addEventListener('click', function(){
+      bunnyBubble.classList.toggle('show');
+      playChime();
+      if (bunnyBubble.classList.contains('show')) setTimeout(function(){ bunnyBubble.classList.remove('show'); }, 4500);
+    });
+  });
+
+  safe(function(){
+    var aoaSlider = document.getElementById('aoaSlider');
+    var aoaVal = document.getElementById('aoaVal');
+    var clOut = document.getElementById('clOut');
+    var airfoilGroup = document.getElementById('airfoilGroup');
+    var stallNote = document.getElementById('stallNote');
+    var wasStalled = false;
+    attachSliderSound(aoaSlider);
+    function updateAirfoil(){
+      var aoaDeg = parseFloat(aoaSlider.value);
+      aoaVal.textContent = aoaDeg;
+      airfoilGroup.setAttribute('transform', 'translate(150,100) rotate(' + (-aoaDeg) + ')');
+      var aoaRad = aoaDeg * Math.PI / 180;
+      var stalled = Math.abs(aoaDeg) > 15;
+      var cl;
+      if (!stalled) { cl = 2 * Math.PI * aoaRad; }
+      else { var peak = 2 * Math.PI * (15 * Math.PI / 180); cl = peak * (1 - Math.min(1, (Math.abs(aoaDeg) - 15) / 10)) * (aoaDeg >= 0 ? 1 : -1); }
+      animateNumber(clOut, 'cl', cl, 2, '', 250);
+      stallNote.style.display = stalled ? 'block' : 'none';
+      if (stalled && !wasStalled) playBuzz();
+      wasStalled = stalled;
+    }
+    aoaSlider.addEventListener('input', updateAirfoil);
+    updateAirfoil();
+  });
+
+  safe(function(){
+    var distSlider = document.getElementById('distSlider');
+    var delayOneWay = document.getElementById('delayOneWay');
+    var delayRoundTrip = document.getElementById('delayRoundTrip');
+    var delayImplication = document.getElementById('delayImplication');
+    var distVal = document.getElementById('distVal');
+    attachSliderSound(distSlider);
+    var LIGHT_MIN_PER_AU = 8.317;
+    var lastNote = '';
+    function formatTime(minutes){
+      if (minutes < 60) return minutes.toFixed(1) + ' min';
+      if (minutes < 60*24) return (minutes/60).toFixed(1) + ' hr';
+      var days = minutes / (60*24);
+      if (days < 365) return days.toFixed(1) + ' days';
+      return (days/365).toFixed(2) + ' yrs';
+    }
+    function updateDelay(){
+      var s = parseFloat(distSlider.value);
+      var au;
+      if (s <= 40) { au = (s/40) * 30; } else { var t = (s-40)/60; au = 30 + t*t*270000; }
+      distVal.textContent = au < 1000 ? au.toFixed(2) : Math.round(au).toLocaleString();
+      var oneWayMin = au * LIGHT_MIN_PER_AU;
+      delayOneWay.textContent = formatTime(oneWayMin);
+      delayRoundTrip.textContent = formatTime(oneWayMin * 2);
+      var note;
+      if (au < 0.01) note = "Basically instant — this is Earth-orbit territory. Mission control is practically in the room.";
+      else if (au < 3) note = "Seconds to minutes. A human on Earth can still weigh in, just not instantly.";
+      else if (au < 40) note = "Tens of minutes to hours — the Mars-to-outer-planets range. A crew in trouble cannot wait for a reply; onboard systems have to judge and act alone.";
+      else note = "Years. At interstellar range, Earth isn't a real-time partner at all — every system, and every crew member, has to be trusted to decide without it.";
+      if (note !== lastNote) {
+        delayImplication.classList.remove('text-swap'); void delayImplication.offsetWidth; delayImplication.classList.add('text-swap');
+        playSwoop(true);
+        lastNote = note;
+      }
+      delayImplication.textContent = note;
+    }
+    distSlider.addEventListener('input', updateDelay);
+    updateDelay();
+  });
+
+  safe(function(){
+    var fuelSlider = document.getElementById('fuelSlider');
+    var veSlider = document.getElementById('veSlider');
+    var fuelVal = document.getElementById('fuelVal');
+    var veVal = document.getElementById('veVal');
+    var rocketDvOut = document.getElementById('rocketDvOut');
+    var rocketVerdict = document.getElementById('rocketVerdict');
+    var rocketReadout = document.getElementById('rocketReadout');
+    var rocketIcon = document.getElementById('rocketIcon');
+    attachSliderSound(fuelSlider); attachSliderSound(veSlider);
+    var DRY_MASS = 1000, TARGET_DV = 9400;
+    function updateRocket(){
+      var fuel = parseFloat(fuelSlider.value);
+      var ve = parseFloat(veSlider.value);
+      fuelVal.textContent = fuel; veVal.textContent = ve;
+      var wasWin = rocketReadout.classList.contains('win');
+      var m0 = DRY_MASS + fuel;
+      var dv = ve * Math.log(m0 / DRY_MASS);
+      animateNumber(rocketDvOut, 'dv', dv, 0, ' m/s', 350);
+      var isWin = dv >= TARGET_DV;
+      if (isWin) {
+        rocketReadout.classList.add('win'); rocketIcon.classList.add('show');
+        if (!wasWin) { rocketIcon.classList.remove('launch'); void rocketIcon.offsetWidth; rocketIcon.classList.add('launch'); playLaunch(); markChallengeDone('rocket'); }
+        rocketVerdict.innerHTML = ICON_ROCKET_SMALL + '<span class="v-good">Orbit achieved! Your rocket cleared the target with room to spare.</span>';
+      } else {
+        rocketReadout.classList.remove('win'); rocketIcon.classList.remove('show','launch');
+        rocketVerdict.innerHTML = ICON_DASH + '<span class="v-bad">Not quite — you need ' + (TARGET_DV - dv).toFixed(0) + ' more m/s. Add fuel or a faster engine.</span>';
+      }
+    }
+    fuelSlider.addEventListener('input', updateRocket);
+    veSlider.addEventListener('input', updateRocket);
+    updateRocket();
+  });
+
+  var altSlider, velSlider, orbitPath;
+  safe(function(){
+    altSlider = document.getElementById('altSlider');
+    velSlider = document.getElementById('velSlider');
+    var altVal = document.getElementById('altVal');
+    var velVal = document.getElementById('velVal');
+    orbitPath = document.getElementById('orbitPath');
+    var orbitDot = document.getElementById('orbitDot');
+    var orbitShapeOut = document.getElementById('orbitShapeOut');
+    var orbitReadout = document.getElementById('orbitReadout');
+    var orbitVerdict = document.getElementById('orbitVerdict');
+    attachSliderSound(altSlider); attachSliderSound(velSlider);
+    var wasOrbitWin = false;
+    function updateOrbit(){
+      var alt = parseFloat(altSlider.value);
+      var velRatio = parseFloat(velSlider.value) / 100;
+      altVal.textContent = alt; velVal.textContent = velRatio.toFixed(2);
+      var baseR = 50 + (alt/2000) * 50;
+      var stretch = (velRatio - 1);
+      var rx = Math.min(125, Math.max(38, baseR + stretch*90));
+      var ry = Math.min(115, Math.max(28, baseR - stretch*40));
+      orbitPath.setAttribute('rx', rx); orbitPath.setAttribute('ry', ry);
+      orbitDot.setAttribute('cx', 150 + rx);
+      orbitDot.setAttribute('cy', 130);
+      var shape = 'Circular';
+      if (velRatio > 1.03) shape = 'Elliptical (stretched outward)';
+      else if (velRatio < 0.97) shape = 'Elliptical (decaying inward)';
+      orbitShapeOut.textContent = shape;
+      var isWin = Math.abs(velRatio - 1) <= 0.03;
+      orbitReadout.classList.toggle('win', isWin);
+      if (isWin) orbitVerdict.innerHTML = ICON_SAT + '<span class="v-good">Stable circular orbit locked in!</span>';
+      else orbitVerdict.innerHTML = ICON_ELLIPSE + '<span class="v-bad">Still drifting — nudge the speed toward 1.00x to circularize.</span>';
+      if (isWin && !wasOrbitWin) { playChime(); markChallengeDone('orbit'); }
+      wasOrbitWin = isWin;
+    }
+    velSlider.addEventListener('input', updateOrbit);
+    altSlider.addEventListener('input', updateOrbit);
+    updateOrbit();
+  });
+})();
+</script>
+</body>
+</html>
